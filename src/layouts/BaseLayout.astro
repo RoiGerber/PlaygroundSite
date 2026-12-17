@@ -1,3 +1,4 @@
+
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -76,5 +77,11 @@ const resolvedOgImage = ogImage.startsWith("http")
     <slot />
 
     <SiteFooter isHome={isHome} />
+
+    <!-- Vercel Web Analytics -->
+    <script>
+      import { inject } from "@vercel/analytics";
+      inject();
+    </script>
   </body>
 </html>
