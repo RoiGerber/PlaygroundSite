@@ -1,0 +1,34 @@
+---
+import type { CategorySummary } from "../lib/games";
+
+interface Props {
+  categories: CategorySummary[];
+  activeSlug?: string;
+  totalCount: number;
+}
+
+const { categories, activeSlug = "all", totalCount } = Astro.props;
+---
+
+<nav class="category-pills" aria-label="Game categories">
+  <a
+    class={`category-pill${activeSlug === "all" ? " active" : ""}`}
+    href="/games"
+    aria-current={activeSlug === "all" ? "page" : undefined}
+  >
+    <span>All games</span>
+    <span class="category-pill-count">{totalCount}</span>
+  </a>
+  {
+    categories.map((cat) => (
+      <a
+        class={`category-pill${activeSlug === cat.slug ? " active" : ""}`}
+        href={`/categories/${cat.slug}`}
+        aria-current={activeSlug === cat.slug ? "page" : undefined}
+      >
+        <span>{cat.name}</span>
+        <span class="category-pill-count">{cat.count}</span>
+      </a>
+    ))
+  }
+</nav>

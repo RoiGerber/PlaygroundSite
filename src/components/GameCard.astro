@@ -1,0 +1,45 @@
+---
+import type { Game } from "../lib/games";
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+---
+
+<a
+  class="game-card"
+  href={`/games/${game.slug}`}
+  data-name={game.name.toLowerCase()}
+  data-category={game.category.toLowerCase()}
+  aria-label={`Play ${game.name}`}
+>
+  <div class="game-card-thumb">
+    {
+      game.thumbnailUrl ? (
+        <>
+          <img
+            src={game.thumbnailUrl}
+            alt={game.name}
+            loading="lazy"
+            onerror="this.style.display='none';this.nextElementSibling.hidden=false;"
+          />
+          <div class="game-card-fallback" hidden>
+            <span>{game.name}</span>
+          </div>
+        </>
+      ) : (
+        <div class="game-card-fallback">
+          <span>{game.name}</span>
+        </div>
+      )
+    }
+    <span class="game-card-play-badge">Play ▶</span>
+  </div>
+  <div class="game-card-body">
+    <span class="game-card-category">{game.category}</span>
+    <h2 class="game-card-title">{game.name}</h2>
+    {game.description && <p class="game-card-desc">{game.description}</p>}
+  </div>
+</a>

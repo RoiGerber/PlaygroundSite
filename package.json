@@ -1,8 +1,13 @@
 {
   "name": "playground-marketing-site",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "node dev-server.js --host 0.0.0.0",
-    "start": "node dev-server.js --host 0.0.0.0"
+    "dev": "astro dev --host 0.0.0.0 --port 4173",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0 --port 4173"
+  },
+  "dependencies": {
+    "astro": "^6.1.7"
   }
 }

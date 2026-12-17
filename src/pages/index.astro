@@ -1,0 +1,544 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { APP_STORE_URL, GOOGLE_PLAY_URL, getAllGames } from "../lib/games";
+
+const allGames = getAllGames();
+const rowOneGames = allGames.slice(0, 6);
+const rowTwoGames = allGames.slice(6, 12);
+---
+
+<BaseLayout
+  title="Playground - Swipe & Play"
+  description="Playground is the swipe-first gaming app. Discover instant games, play in seconds, and find your next favorite creator."
+  ogTitle="Playground - Swipe. Play. Repeat."
+  ogDescription="An endless feed of instant games. No extra downloads. No waiting."
+  solidHeader={false}
+  isHome={true}
+>
+  <main id="main">
+    <section class="hero">
+      <div class="hero-glow hero-glow-one"></div>
+      <div class="hero-glow hero-glow-two"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+
+      <div class="hero-copy reveal">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          The feed where every swipe is playable
+        </div>
+        <h1>
+          Your next favorite game is
+          <span class="gradient-text">one swipe away.</span>
+        </h1>
+        <p>
+          Jump into an endless stream of games made by creators around the
+          world. No extra downloads. No waiting. Just swipe and play. On the
+          App Store and Google Play now.
+        </p>
+
+        <div class="hero-actions">
+          <div class="store-button-row">
+            <a
+              class="app-store-button"
+              href={APP_STORE_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Download Playground on the App Store"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M17.05 12.54c-.02-2.33 1.9-3.46 1.99-3.51a4.28 4.28 0 0 0-3.37-1.82c-1.42-.15-2.8.85-3.52.85-.73 0-1.83-.83-3.02-.8a4.47 4.47 0 0 0-3.76 2.29c-1.63 2.82-.41 6.96 1.14 9.25.78 1.12 1.69 2.37 2.88 2.33 1.16-.05 1.6-.75 3-.75 1.39 0 1.8.75 3.01.72 1.25-.02 2.04-1.12 2.79-2.25a9.2 9.2 0 0 0 1.28-2.6 4.02 4.02 0 0 1-2.42-3.71ZM14.74 5.7a4.1 4.1 0 0 0 .94-2.94 4.18 4.18 0 0 0-2.7 1.4 3.9 3.9 0 0 0-.96 2.84 3.45 3.45 0 0 0 2.72-1.3Z"
+                ></path>
+              </svg>
+              <span>
+                <small>Download on the</small>
+                <strong>App Store</strong>
+              </span>
+            </a>
+            <a
+              class="app-store-button"
+              href={GOOGLE_PLAY_URL}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Get Playground on Google Play"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M3.53 2.14A1.2 1.2 0 0 0 3 3.1v17.8c0 .4.2.76.53.96l10.04-9.85L3.53 2.14Zm11.08 10.82 2.38 2.33 3.6-2.05c.55-.31.55-1.1 0-1.42l-3.6-2.05-2.38 2.19Zm-11.08 8.9 10.04-9.85 2.4 2.35-9.9 5.64a1.18 1.18 0 0 1-1.54-.14Zm0-19.72 10.04 9.85 2.4-2.35-9.9-5.64a1.18 1.18 0 0 0-1.54.14Z"
+                ></path>
+              </svg>
+              <span>
+                <small>Get it on</small>
+                <strong>Google Play</strong>
+              </span>
+            </a>
+          </div>
+          <a class="text-link" href="/games">
+            Play in your browser <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="hero-proof">
+          <div class="avatar-stack" aria-hidden="true">
+            <span class="avatar avatar-one">J</span>
+            <span class="avatar avatar-two">M</span>
+            <span class="avatar avatar-three">A</span>
+            <span class="avatar avatar-four">R</span>
+          </div>
+          <div class="hero-proof-copy">
+            <div class="hero-proof-rating">
+              <strong>4.7</strong>
+              <img class="stars-image" src="/assets/images/4.7stars.png" alt="" />
+            </div>
+            <span>Available now on the App Store and Google Play.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="orbit-label orbit-label-one">
+          <span>⚡</span> Instant play
+        </div>
+        <div class="orbit-label orbit-label-two">
+          <span>∞</span> Endless feed
+        </div>
+        <div class="phone-wrap">
+          <div class="phone">
+            <div class="phone-edge"></div>
+            <div class="phone-screen">
+              <div class="phone-status">
+                <span>9:41</span>
+                <span class="dynamic-island"></span>
+                <span>● ᯤ</span>
+              </div>
+              <div class="phone-video-frame" aria-hidden="true">
+                <video
+                  class="phone-video"
+                  autoplay
+                  muted
+                  loop
+                  playsinline
+                  preload="auto"
+                >
+                  <source src="/assets/videos/infinite_game_scroll_1.mp4" type="video/mp4" />
+                </video>
+              </div>
+              <div class="game-stack" id="game-stack">
+                <article class="phone-game active" data-game-index="0">
+                  <div class="game-art game-art-zombie">
+                    <div class="sky-glow"></div>
+                    <div class="pixel-moon"></div>
+                    <div class="pixel-city"></div>
+                    <div class="crosshair">+</div>
+                    <div class="pixel-character">👾</div>
+                  </div>
+                  <div class="phone-game-overlay"></div>
+                  <div class="phone-game-info">
+                    <span class="game-chip">ARCADE</span>
+                    <h3>Zombie Shooter</h3>
+                    <p>Survive the night. Beat your high score.</p>
+                  </div>
+                </article>
+                <article class="phone-game" data-game-index="1">
+                  <div class="game-art game-art-jelly">
+                    <div class="jelly jelly-one"></div>
+                    <div class="jelly jelly-two"></div>
+                    <div class="jelly jelly-three"></div>
+                    <div class="jelly jelly-four"></div>
+                    <div class="merge-number">2048</div>
+                  </div>
+                  <div class="phone-game-overlay"></div>
+                  <div class="phone-game-info">
+                    <span class="game-chip">PUZZLE</span>
+                    <h3>Jelly Merge 3D</h3>
+                    <p>Drop, merge, and chase the perfect combo.</p>
+                  </div>
+                </article>
+                <article class="phone-game" data-game-index="2">
+                  <div class="game-art game-art-tank">
+                    <div class="tank-ground"></div>
+                    <div class="tank-body">▰</div>
+                    <div class="tank-turret">━</div>
+                    <div class="tank-blast"></div>
+                    <div class="tank-score">1,240</div>
+                  </div>
+                  <div class="phone-game-overlay"></div>
+                  <div class="phone-game-info">
+                    <span class="game-chip">ACTION</span>
+                    <h3>Tank Defender</h3>
+                    <p>Hold the line for one more round.</p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="phone-topbar">
+                <span class="phone-logo">
+                  <i></i><i></i><i></i><i></i>
+                </span>
+                <button type="button" aria-label="Search">⌕</button>
+              </div>
+              <div class="social-rail">
+                <button type="button" aria-label="Like">♡<small>2.4k</small></button>
+                <button type="button" aria-label="Comment">◌<small>182</small></button>
+                <button type="button" aria-label="Share">↗<small>Share</small></button>
+              </div>
+              <button class="swipe-cue" type="button" aria-label="Show next game">
+                <span>SWIPE FOR NEXT</span>
+                <b>⌃</b>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="interaction-hint">Try it: swipe the phone or tap “next”</p>
+      </div>
+
+      <div class="scroll-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <span>SWIPE</span><i>✦</i><span>PLAY</span><i>✦</i
+          ><span>DISCOVER</span><i>✦</i><span>REPEAT</span><i>✦</i
+          ><span>SWIPE</span><i>✦</i><span>PLAY</span><i>✦</i
+          ><span>DISCOVER</span><i>✦</i><span>REPEAT</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <section class="discover" id="discover">
+      <div class="section-shell">
+        <div class="section-heading reveal">
+          <div>
+            <span class="section-kicker">PICK YOUR VIBE</span>
+            <h2>There’s always<br />something to play.</h2>
+          </div>
+          <p>
+            Quick puzzles, arcade rushes, clever experiments, and everything
+            between. Playground turns discovery into the game.
+          </p>
+        </div>
+
+        <div class="games-marquee reveal" aria-label="Featured games in motion">
+          <div class="games-marquee-row games-marquee-row-forward">
+            <div class="games-marquee-track">
+              {
+                [...rowOneGames, ...rowOneGames].map((game, idx) => (
+                  <a
+                    class={`games-marquee-card ${idx % 2 === 0 ? "float-up" : "float-down"}`}
+                    href={`/games/${game.slug}`}
+                    aria-label={game.name}
+                  >
+                    <span class="games-marquee-frame">
+                      <img
+                        class="games-marquee-image"
+                        src={game.thumbnailUrl}
+                        alt={game.name}
+                        loading="lazy"
+                      />
+                    </span>
+                    <span class="games-marquee-meta">
+                      <span class="games-marquee-title">{game.name}</span>
+                      <span class="games-marquee-description">{game.category}</span>
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+          <div class="games-marquee-row games-marquee-row-reverse">
+            <div class="games-marquee-track">
+              {
+                [...rowTwoGames, ...rowTwoGames].map((game, idx) => (
+                  <a
+                    class={`games-marquee-card ${idx % 2 === 0 ? "float-down" : "float-up"}`}
+                    href={`/games/${game.slug}`}
+                    aria-label={game.name}
+                  >
+                    <span class="games-marquee-frame">
+                      <img
+                        class="games-marquee-image"
+                        src={game.thumbnailUrl}
+                        alt={game.name}
+                        loading="lazy"
+                      />
+                    </span>
+                    <span class="games-marquee-meta">
+                      <span class="games-marquee-title">{game.name}</span>
+                      <span class="games-marquee-description">{game.category}</span>
+                    </span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="discover-cta-row">
+          <a class="button button-light" href="/games">
+            Browse all {allGames.length} games <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="section-shell">
+        <div class="feature-panel reveal">
+          <div class="feature-copy">
+            <span class="section-kicker">BUILT FOR REAL LIFE</span>
+            <h2>Fun that fits<br />the moment.</h2>
+            <p>
+              A minute in line. A lazy hour on the couch. Playground meets you
+              wherever you are with games that start fast and feel great.
+            </p>
+            <ul class="feature-list">
+              <li><span>⚡</span><div><strong>Zero waiting</strong><small>Games launch instantly inside the app.</small></div></li>
+              <li><span>⌁</span><div><strong>Fresh discoveries</strong><small>A living feed that keeps surprising you.</small></div></li>
+              <li><span>♢</span><div><strong>Creator-powered</strong><small>Original games from indie makers worldwide.</small></div></li>
+            </ul>
+          </div>
+          <div class="feature-visual" aria-hidden="true">
+            <div class="time-bubble time-one">1 MIN</div>
+            <div class="time-bubble time-two">10 MIN</div>
+            <div class="time-bubble time-three">ALL NIGHT</div>
+            <div class="feature-phone">
+              <div class="feature-screen">
+                <span>LEVEL 12</span>
+                <strong>READY?</strong>
+                <div class="feature-play">▶</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="creator-section" id="creators">
+      <div class="creator-noise" aria-hidden="true"></div>
+      <div class="section-shell creator-grid">
+        <div class="creator-copy reveal">
+          <span class="creator-kicker">FOR DEVELOPERS</span>
+          <h2>Build the game.<br />Join the developer program.<br /><em>We bring players.</em></h2>
+          <p>
+            Publish your HTML5 or WebGL game through the Playground developer
+            program, reach players through the feed, and turn your uploads
+            into revenue.
+          </p>
+          <a
+            class="button button-light"
+            href="https://www.playground-developers.com"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Visit developer portal <span>↗</span>
+          </a>
+        </div>
+
+        <div class="creator-cards reveal" aria-label="Creator benefits">
+          <article class="creator-card creator-card-one">
+            <div class="creator-icon">⌁</div>
+            <span>01</span>
+            <h3>Upload your game</h3>
+            <p>Bring your WebGL or HTML5 build. No proprietary engine required.</p>
+          </article>
+          <article class="creator-card creator-card-two">
+            <div class="creator-icon">◎</div>
+            <span>02</span>
+            <h3>Reach real players</h3>
+            <p>Your game joins a discovery-first feed built for instant sessions.</p>
+          </article>
+          <article class="creator-card creator-card-three">
+            <div class="creator-icon">$</div>
+            <span>03</span>
+            <h3>Earn from your uploads</h3>
+            <p>Your games do more than get seen. They can generate money as players jump in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section-shell" id="faq">
+      <div class="faq-layout">
+        <div class="faq-heading reveal">
+          <span class="section-kicker">GOOD TO KNOW</span>
+          <h2>Questions,<br />meet answers.</h2>
+          <p>Still curious? We probably covered it here.</p>
+        </div>
+        <div class="accordion reveal">
+          <article class="faq-item open">
+            <button type="button" aria-expanded="true">
+              <span>What is Playground?</span><i></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Playground is a swipe-first gaming app where every game plays
+                instantly. Discover puzzles, arcade games, and creative
+                experiments from developers around the world.
+              </p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false">
+              <span>Do I need to download every game?</span><i></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                No. Download Playground once, then games launch directly
+                inside the app without separate installations.
+              </p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false">
+              <span>Is Playground free?</span><i></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. Playground is currently free to download from the App
+                Store and Google Play.
+              </p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false">
+              <span>Can I publish my own game?</span><i></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Yes. Creators can submit compatible HTML5 and WebGL games
+                through the Playground developer portal.
+              </p>
+            </div>
+          </article>
+          <article class="faq-item">
+            <button type="button" aria-expanded="false">
+              <span>Which devices are supported?</span><i></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                The iOS app supports iPhone and iPad devices running iOS 15.1
+                or later. The Android app is available for compatible devices
+                on Google Play.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-section section-shell" id="contact">
+      <div class="contact-layout">
+        <div class="contact-copy reveal">
+          <span class="section-kicker">CONTACT</span>
+          <h2>Contact Us</h2>
+          <p>
+            We're open to investor conversations, co-operations, and simple
+            questions from anyone curious about Playground.
+          </p>
+          <a class="contact-mail" href="mailto:playgroundjune2026@gmail.com">
+            playgroundjune2026@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-cards reveal">
+          <a
+            class="contact-card contact-card-tiktok"
+            href="https://www.tiktok.com/@playgroundjune2026"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Playground on TikTok"
+          >
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <path
+                  d="M14.5 3c.34 2.75 1.9 4.36 4.5 4.6v2.62a7.35 7.35 0 0 1-3.1-.73v5.74a5.9 5.9 0 1 1-5.07-5.83v2.72a3.2 3.2 0 1 0 2.97 3.19V3h.7Z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </span>
+            <span class="contact-card-copy">
+              <strong>TikTok</strong>
+              <span>@playgroundjune2026</span>
+            </span>
+          </a>
+
+          <a
+            class="contact-card contact-card-instagram"
+            href="https://www.instagram.com/playgroundjune2026"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Playground on Instagram"
+          >
+            <span class="contact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img">
+                <rect
+                  x="3.25"
+                  y="3.25"
+                  width="17.5"
+                  height="17.5"
+                  rx="5.2"
+                  ry="5.2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                ></rect>
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="4.1"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                ></circle>
+                <circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"></circle>
+              </svg>
+            </span>
+            <span class="contact-card-copy">
+              <strong>Instagram</strong>
+              <span>@playgroundjune2026</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="cta-grid" aria-hidden="true"></div>
+      <div class="cta-orb orb-one"></div>
+      <div class="cta-orb orb-two"></div>
+      <div class="final-cta-content reveal">
+        <span class="brand-mark large" aria-hidden="true">
+          <img src="/assets/images/favicon.png" alt="" />
+        </span>
+        <h2>Stop scrolling.<br /><span>Start playing.</span></h2>
+        <p>Your next favorite game is waiting in the feed. Available now on the App Store and Google Play.</p>
+        <div class="store-button-row store-button-row-centered">
+          <a
+            class="app-store-button app-store-button-light"
+            href={APP_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M17.05 12.54c-.02-2.33 1.9-3.46 1.99-3.51a4.28 4.28 0 0 0-3.37-1.82c-1.42-.15-2.8.85-3.52.85-.73 0-1.83-.83-3.02-.8a4.47 4.47 0 0 0-3.76 2.29c-1.63 2.82-.41 6.96 1.14 9.25.78 1.12 1.69 2.37 2.88 2.33 1.16-.05 1.6-.75 3-.75 1.39 0 1.8.75 3.01.72 1.25-.02 2.04-1.12 2.79-2.25a9.2 9.2 0 0 0 1.28-2.6 4.02 4.02 0 0 1-2.42-3.71ZM14.74 5.7a4.1 4.1 0 0 0 .94-2.94 4.18 4.18 0 0 0-2.7 1.4 3.9 3.9 0 0 0-.96 2.84 3.45 3.45 0 0 0 2.72-1.3Z"
+              ></path>
+            </svg>
+            <span><small>Download on the</small><strong>App Store</strong></span>
+          </a>
+          <a
+            class="app-store-button app-store-button-light"
+            href={GOOGLE_PLAY_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Get Playground on Google Play"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M3.53 2.14A1.2 1.2 0 0 0 3 3.1v17.8c0 .4.2.76.53.96l10.04-9.85L3.53 2.14Zm11.08 10.82 2.38 2.33 3.6-2.05c.55-.31.55-1.1 0-1.42l-3.6-2.05-2.38 2.19Zm-11.08 8.9 10.04-9.85 2.4 2.35-9.9 5.64a1.18 1.18 0 0 1-1.54-.14Zm0-19.72 10.04 9.85 2.4-2.35-9.9-5.64a1.18 1.18 0 0 0-1.54.14Z"
+              ></path>
+            </svg>
+            <span><small>Get it on</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

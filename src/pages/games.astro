@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import CategoryPills from "../components/CategoryPills.astro";
+import GameGrid from "../components/GameGrid.astro";
+import AppDownloadBanner from "../components/AppDownloadBanner.astro";
+import { getAllCategories, getAllGames } from "../lib/games";
+
+const games = getAllGames();
+const categories = getAllCategories();
+---
+
+<BaseLayout
+  title="Play Free Instant Games Online - Playground"
+  description="Browse and play casual games directly in your browser on Playground. No downloads, no sign-in, instant fun."
+  bodyClass="games-page"
+  solidHeader={true}
+  activeNav="games"
+>
+  <main class="games-main" id="main">
+    <div class="games-hero">
+      <div class="games-hero-top">
+        <div>
+          <span class="section-kicker">PLAY IN YOUR BROWSER</span>
+          <h1>Discover &amp; Play Games</h1>
+          <p class="games-hero-subtitle">
+            Jump straight into {games.length} instant games—no downloads, no sign-in required.
+          </p>
+        </div>
+
+        <div class="games-search-wrap">
+          <input
+            class="games-search-input"
+            type="search"
+            id="games-search"
+            placeholder="Search games…"
+            aria-label="Search games"
+          />
+        </div>
+      </div>
+    </div>
+
+    <CategoryPills categories={categories} activeSlug="all" totalCount={games.length} />
+
+    <GameGrid games={games} />
+
+    <div class="games-empty" id="games-search-empty" hidden>
+      <p>No games matched your search. Try another keyword or browse a category above.</p>
+    </div>
+
+    <AppDownloadBanner wide={true} />
+  </main>
+
+  <script is:inline>
+    (() => {
+      const input = document.getElementById("games-search");
+      const cards = Array.from(document.querySelectorAll("[data-games-grid] .game-card"));
+      const empty = document.getElementById("games-search-empty");
+      if (!input || cards.length === 0) return;
+
+      input.addEventListener("input", () => {
+        const query = input.value.trim().toLowerCase();
+        let visibleCount = 0;
+        for (const card of cards) {
+          const name = card.dataset.name || "";
+          const category = card.dataset.category || "";
+          const match = !query || name.includes(query) || category.includes(query);
+          card.classList.toggle("hidden", !match);
+          if (match) visibleCount += 1;
+        }
+        if (empty) empty.hidden = visibleCount > 0;
+      });
+    })();
+  </script>
+</BaseLayout>

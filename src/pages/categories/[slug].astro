@@ -1,0 +1,62 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import CategoryPills from "../../components/CategoryPills.astro";
+import GameGrid from "../../components/GameGrid.astro";
+import AppDownloadBanner from "../../components/AppDownloadBanner.astro";
+import {
+  getAllCategories,
+  getAllGames,
+  getGamesByCategorySlug,
+  type CategorySummary,
+} from "../../lib/games";
+
+export function getStaticPaths() {
+  return getAllCategories().map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+interface Props {
+  category: CategorySummary;
+}
+
+const { category } = Astro.props;
+const allCategories = getAllCategories();
+const totalCount = getAllGames().length;
+const games = getGamesByCategorySlug(category.slug);
+---
+
+<BaseLayout
+  title={`${category.name} Games - Play Online Free | Playground`}
+  description={`Browse and play ${games.length} free ${category.name} games directly in your browser on Playground.`}
+  bodyClass="games-page"
+  solidHeader={true}
+  activeNav="games"
+>
+  <main class="games-main" id="main">
+    <nav class="games-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/games">Games</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{category.name}</span>
+    </nav>
+
+    <div class="games-hero">
+      <div>
+        <span class="section-kicker">CATEGORY</span>
+        <h1>{category.name} Games</h1>
+        <p class="games-hero-subtitle">
+          {games.length} playable {category.name.toLowerCase()} {games.length === 1 ? "game" : "games"} ready in your browser.
+        </p>
+      </div>
+    </div>
+
+    <CategoryPills categories={allCategories} activeSlug={category.slug} totalCount={totalCount} />
+
+    <GameGrid games={games} />
+
+    <AppDownloadBanner wide={true} />
+  </main>
+</BaseLayout>

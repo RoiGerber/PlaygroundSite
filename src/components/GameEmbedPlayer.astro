@@ -1,0 +1,158 @@
+---
+import type { Game } from "../lib/games";
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+const isPortrait = game.orientation === "portrait";
+---
+
+<section class="game-player-card" id="game-player" aria-label={`Play ${game.name}`}>
+  <div class="game-player-toolbar">
+    <div class="game-player-status">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Instant Browser Play · {isPortrait ? "Portrait" : "Landscape"}</span>
+    </div>
+    <div class="game-player-actions">
+      <button class="player-btn" type="button" data-player-reload>
+        ↻ Restart
+      </button>
+      <button class="player-btn" type="button" data-player-expand aria-pressed="false">
+        ⛶ Fullscreen
+      </button>
+    </div>
+  </div>
+
+  <div class="game-stage-wrap">
+    <div class={`game-stage-frame ${isPortrait ? "is-portrait" : "is-landscape"}`}>
+      <div class="game-loading-overlay" data-player-loading>
+        <div class="game-spinner" aria-hidden="true"></div>
+        <p>Loading {game.name}…</p>
+      </div>
+
+      <div class="game-fallback-overlay" data-player-fallback hidden>
+        <h3>Having trouble loading {game.name}?</h3>
+        <p>
+          Some games take a moment or block embedded playback in certain browsers.
+        </p>
+        <div class="game-player-actions">
+          <button class="player-btn" type="button" data-player-retry>
+            Try again
+          </button>
+          <a
+            class="player-btn"
+            href={game.gameUrl}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Open game in new tab ↗
+          </a>
+        </div>
+      </div>
+
+      <iframe
+        id="game-iframe"
+        title={game.name}
+        src={game.gameUrl}
+        loading="eager"
+        allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write"
+        allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"
+      ></iframe>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const card = document.getElementById("game-player");
+    const iframe = document.getElementById("game-iframe");
+    const loading = card?.querySelector("[data-player-loading]");
+    const fallback = card?.querySelector("[data-player-fallback]");
+    const reloadBtn = card?.querySelector("[data-player-reload]");
+    const retryBtn = card?.querySelector("[data-player-retry]");
+    const expandBtn = card?.querySelector("[data-player-expand]");
+    if (!card || !iframe) return;
+
+    let loadTimer = null;
+    const startLoadWatch = () => {
+      if (loading) loading.hidden = false;
+      if (fallback) fallback.hidden = true;
+      window.clearTimeout(loadTimer);
+      loadTimer = window.setTimeout(() => {
+        if (loading && !loading.hidden) {
+          loading.hidden = true;
+          if (fallback) fallback.hidden = false;
+        }
+      }, 15000);
+    };
+
+    iframe.addEventListener("load", () => {
+      window.clearTimeout(loadTimer);
+      if (loading) loading.hidden = true;
+      if (fallback) fallback.hidden = true;
+    });
+
+    iframe.addEventListener("error", () => {
+      window.clearTimeout(loadTimer);
+      if (loading) loading.hidden = true;
+      if (fallback) fallback.hidden = false;
+    });
+
+    const reloadGame = () => {
+      startLoadWatch();
+      const src = iframe.getAttribute("src");
+      if (src) {
+        iframe.setAttribute("src", src);
+      }
+    };
+
+    reloadBtn?.addEventListener("click", reloadGame);
+    retryBtn?.addEventListener("click", reloadGame);
+
+    const setExpanded = (expanded) => {
+      card.classList.toggle("is-expanded", expanded);
+      document.body.style.overflow = expanded ? "hidden" : "";
+      if (expandBtn) {
+        expandBtn.setAttribute("aria-pressed", String(expanded));
+        expandBtn.textContent = expanded ? "✕ Exit" : "⛶ Fullscreen";
+      }
+    };
+
+    expandBtn?.addEventListener("click", async () => {
+      const isExpanded = card.classList.contains("is-expanded");
+      if (!isExpanded && card.requestFullscreen) {
+        try {
+          await card.requestFullscreen();
+          setExpanded(true);
+          return;
+        } catch {
+          // Fall back to CSS theater overlay (e.g. iOS Safari)
+        }
+      } else if (isExpanded && document.fullscreenElement) {
+        try {
+          await document.exitFullscreen();
+        } catch {
+          // ignore
+        }
+      }
+      setExpanded(!isExpanded);
+    });
+
+    document.addEventListener("fullscreenchange", () => {
+      if (!document.fullscreenElement && card.classList.contains("is-expanded")) {
+        setExpanded(false);
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && card.classList.contains("is-expanded")) {
+        setExpanded(false);
+      }
+    });
+
+    startLoadWatch();
+  })();
+</script>

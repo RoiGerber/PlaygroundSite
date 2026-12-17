@@ -1,0 +1,25 @@
+---
+import type { Game } from "../lib/games";
+import GameCard from "./GameCard.astro";
+
+interface Props {
+  games: Game[];
+  emptyMessage?: string;
+}
+
+const { games, emptyMessage = "No games found in this category yet." } = Astro.props;
+---
+
+{
+  games.length > 0 ? (
+    <div class="games-catalog-grid" data-games-grid>
+      {games.map((game) => (
+        <GameCard game={game} />
+      ))}
+    </div>
+  ) : (
+    <div class="games-empty">
+      <p>{emptyMessage}</p>
+    </div>
+  )
+}

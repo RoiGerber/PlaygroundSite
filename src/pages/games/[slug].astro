@@ -1,0 +1,92 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import GameEmbedPlayer from "../../components/GameEmbedPlayer.astro";
+import GameGrid from "../../components/GameGrid.astro";
+import AppDownloadBanner from "../../components/AppDownloadBanner.astro";
+import {
+  getAllGames,
+  getDescriptionParagraphs,
+  getRelatedGames,
+  type Game,
+} from "../../lib/games";
+
+export function getStaticPaths() {
+  return getAllGames().map((game) => ({
+    params: { slug: game.slug },
+    props: { game },
+  }));
+}
+
+interface Props {
+  game: Game;
+}
+
+const { game } = Astro.props;
+const paragraphs = getDescriptionParagraphs(game.description);
+const relatedGames = getRelatedGames(game, 4);
+const shortDesc =
+  paragraphs[0] || `Play ${game.name} free online in your browser on Playground.`;
+---
+
+<BaseLayout
+  title={`Play ${game.name} Online Free - Playground`}
+  description={shortDesc}
+  bodyClass="games-page"
+  solidHeader={true}
+  activeNav="games"
+>
+  <main class="games-main" id="main">
+    <nav class="games-breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="/games">Games</a>
+      <span aria-hidden="true">/</span>
+      <a href={`/categories/${game.categorySlug}`}>{game.category}</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{game.name}</span>
+    </nav>
+
+    <div class="game-play-header">
+      <div>
+        <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
+          {game.category}
+        </a>
+        <h1>{game.name}</h1>
+      </div>
+    </div>
+
+    <GameEmbedPlayer game={game} />
+
+    <div class="game-details-layout">
+      <section class="game-panel" aria-label="About and instructions">
+        <h2>About {game.name}</h2>
+        <div class="game-description-body">
+          {
+            paragraphs.length > 0 ? (
+              paragraphs.map((text) => <p>{text}</p>)
+            ) : (
+              <p>
+                Jump straight into {game.name} in your browser—no downloads or sign-in required.
+              </p>
+            )
+          }
+        </div>
+      </section>
+
+      <AppDownloadBanner
+        heading="Play more games like this on Playground"
+        body="Discover new games in a TikTok-style swipeable feed and play instantly on iOS and Android."
+      />
+    </div>
+
+    <section class="related-section" aria-label="Related games">
+      <div class="related-header">
+        <h2>Related Games</h2>
+        <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
+          More {game.category} →
+        </a>
+      </div>
+      <GameGrid games={relatedGames} />
+    </section>
+  </main>
+</BaseLayout>
