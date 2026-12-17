@@ -4,8 +4,11 @@ import GameEmbedPlayer from "../../components/GameEmbedPlayer.astro";
 import GameGrid from "../../components/GameGrid.astro";
 import AppDownloadBanner from "../../components/AppDownloadBanner.astro";
 import {
+  SITE_URL,
   getAllGames,
   getDescriptionParagraphs,
+  getGameKeywords,
+  getGameSeo,
   getRelatedGames,
   type Game,
 } from "../../lib/games";
@@ -22,19 +25,87 @@ interface Props {
 }
 
 const { game } = Astro.props;
+const seo = getGameSeo(game);
+const keywords = getGameKeywords(game);
 const paragraphs = getDescriptionParagraphs(game.description);
 const relatedGames = getRelatedGames(game, 4);
-const shortDesc =
-  paragraphs[0] || `Play ${game.name} free online in your browser on Playground.`;
+const gamePageUrl = `${SITE_URL}/games/${game.slug}`;
+
+const nameInPrimary = seo.primaryKeyword
+  .toLowerCase()
+  .includes(game.name.toLowerCase());
+const subtitleText = nameInPrimary
+  ? `${seo.primaryKeyword.charAt(0).toUpperCase() + seo.primaryKeyword.slice(1)} free in your browser — no download or sign-in required.`
+  : `Play ${game.name} (${seo.primaryKeyword}) free in your browser — no download or sign-in required.`;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    name: game.name,
+    description: seo.seoDescription,
+    genre: game.category,
+    keywords: keywords.join(", "),
+    url: gamePageUrl,
+    image: game.thumbnailUrl || `${SITE_URL}/social-card.svg`,
+    applicationCategory: "Game",
+    operatingSystem: "Any (Web Browser)",
+    playMode: "SinglePlayer",
+    offers: {
+      "@type": "Offer",
+      price: "0",
+      priceCurrency: "USD",
+      availability: "https://schema.org/InStock",
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "Home",
+        item: SITE_URL,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Games",
+        item: `${SITE_URL}/games`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: game.category,
+        item: `${SITE_URL}/categories/${game.categorySlug}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 4,
+        name: game.name,
+        item: gamePageUrl,
+      },
+    ],
+  },
+];
 ---
 
 <BaseLayout
-  title={`Play ${game.name} Online Free - Playground`}
-  description={shortDesc}
+  title={seo.seoTitle}
+  description={seo.seoDescription}
+  ogImage={game.thumbnailUrl || "/social-card.svg"}
+  canonicalPath={`/games/${game.slug}`}
   bodyClass="games-page"
   solidHeader={true}
   activeNav="games"
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    set:html={JSON.stringify(structuredData)}
+  />
+
   <main class="games-main" id="main">
     <nav class="games-breadcrumbs" aria-label="Breadcrumb">
       <a href="/">Home</a>
@@ -52,6 +123,7 @@ const shortDesc =
           {game.category}
         </a>
         <h1>{game.name}</h1>
+        <p class="game-play-subtitle">{subtitleText}</p>
       </div>
     </div>
 
@@ -70,6 +142,13 @@ const shortDesc =
               </p>
             )
           }
+        </div>
+
+        <div class="game-topics">
+          <span class="game-topics-label">Popular Searches &amp; Topics</span>
+          <div class="game-topics-list">
+            {keywords.map((kw) => <span class="game-topic-tag">{kw}</span>)}
+          </div>
         </div>
       </section>
 

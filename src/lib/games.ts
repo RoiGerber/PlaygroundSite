@@ -1,5 +1,18 @@
 import rawGames from "../data/games.json";
 import rawSimilarities from "../data/game-similarities.json";
+import rawGameSeo from "../data/game-seo.json";
+
+export const SITE_URL = "https://www.the-playground.app";
+
+export interface GameSeo {
+  slug: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  seoTitle: string;
+  seoDescription: string;
+  usVolume: number | null;
+  kd: number | null;
+}
 
 export interface Game {
   id: string;
@@ -27,6 +40,31 @@ const games: Game[] = (rawGames as Game[]).filter(
 );
 const gamesById = new Map<string, Game>(games.map((g) => [g.id, g]));
 const similaritiesByGameId = rawSimilarities as Record<string, string[]>;
+const seoByGameId = rawGameSeo as Record<string, GameSeo>;
+
+export function getGameSeo(game: Game): GameSeo {
+  const existing = seoByGameId[game.id];
+  if (existing) return existing;
+  const lowerName = game.name.toLowerCase();
+  return {
+    slug: game.slug,
+    primaryKeyword: `${lowerName} game online`,
+    secondaryKeywords: [
+      `play ${lowerName} in browser`,
+      `${lowerName} no download`,
+      `free ${game.category.toLowerCase()} browser game`,
+    ],
+    seoTitle: `Play ${game.name} Online Free | Playground`,
+    seoDescription: `Play ${game.name} free in your browser—no download needed.`,
+    usVolume: null,
+    kd: null,
+  };
+}
+
+export function getGameKeywords(game: Game): string[] {
+  const seo = getGameSeo(game);
+  return [seo.primaryKeyword, ...seo.secondaryKeywords];
+}
 
 export function getAllGames(): Game[] {
   return games;

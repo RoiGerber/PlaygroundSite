@@ -1,11 +1,12 @@
 ---
-import type { Game } from "../lib/games";
+import { getGameKeywords, type Game } from "../lib/games";
 
 interface Props {
   game: Game;
 }
 
 const { game } = Astro.props;
+const keywords = getGameKeywords(game);
 ---
 
 <a
@@ -13,6 +14,7 @@ const { game } = Astro.props;
   href={`/games/${game.slug}`}
   data-name={game.name.toLowerCase()}
   data-category={game.category.toLowerCase()}
+  data-keywords={keywords.join(" ").toLowerCase()}
   aria-label={`Play ${game.name}`}
 >
   <div class="game-card-thumb">

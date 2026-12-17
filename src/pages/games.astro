@@ -3,19 +3,35 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import CategoryPills from "../components/CategoryPills.astro";
 import GameGrid from "../components/GameGrid.astro";
 import AppDownloadBanner from "../components/AppDownloadBanner.astro";
-import { getAllCategories, getAllGames } from "../lib/games";
+import { SITE_URL, getAllCategories, getAllGames } from "../lib/games";
 
 const games = getAllGames();
 const categories = getAllCategories();
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Free Online Browser Games Catalog — Playground",
+  description: `Browse and play ${games.length} free casual, puzzle, arcade, and strategy games directly in your browser without downloading anything.`,
+  url: `${SITE_URL}/games`,
+  numberOfItems: games.length,
+};
 ---
 
 <BaseLayout
-  title="Play Free Instant Games Online - Playground"
-  description="Browse and play casual games directly in your browser on Playground. No downloads, no sign-in, instant fun."
+  title={`Play ${games.length} Free Instant Browser Games Online | Playground`}
+  description={`Discover and play ${games.length} free online games directly in your browser—arcade, puzzle, board, sports, and strategy games with no downloads or sign-in.`}
+  canonicalPath="/games"
   bodyClass="games-page"
   solidHeader={true}
   activeNav="games"
 >
+  <script
+    type="application/ld+json"
+    slot="head"
+    set:html={JSON.stringify(structuredData)}
+  />
+
   <main class="games-main" id="main">
     <div class="games-hero">
       <div class="games-hero-top">
@@ -23,7 +39,7 @@ const categories = getAllCategories();
           <span class="section-kicker">PLAY IN YOUR BROWSER</span>
           <h1>Discover &amp; Play Games</h1>
           <p class="games-hero-subtitle">
-            Jump straight into {games.length} instant games—no downloads, no sign-in required.
+            Jump straight into {games.length} instant browser games—no downloads, no sign-in required.
           </p>
         </div>
 
@@ -32,7 +48,7 @@ const categories = getAllCategories();
             class="games-search-input"
             type="search"
             id="games-search"
-            placeholder="Search games…"
+            placeholder="Search games or genres (e.g. sudoku, pool)…"
             aria-label="Search games"
           />
         </div>
@@ -63,7 +79,12 @@ const categories = getAllCategories();
         for (const card of cards) {
           const name = card.dataset.name || "";
           const category = card.dataset.category || "";
-          const match = !query || name.includes(query) || category.includes(query);
+          const keywords = card.dataset.keywords || "";
+          const match =
+            !query ||
+            name.includes(query) ||
+            category.includes(query) ||
+            keywords.includes(query);
           card.classList.toggle("hidden", !match);
           if (match) visibleCount += 1;
         }
