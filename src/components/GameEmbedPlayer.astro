@@ -1,158 +1,87 @@
 ---
-import type { Game } from "../lib/games";
+import { getIconUrl, type Game } from "../lib/games";
 
 interface Props {
   game: Game;
 }
 
 const { game } = Astro.props;
-const isPortrait = game.orientation === "portrait";
+const icon = getIconUrl(game);
 ---
 
-<section class="game-player-card" id="game-player" aria-label={`Play ${game.name}`}>
-  <div class="game-player-toolbar">
-    <div class="game-player-status">
-      <span class="live-dot" aria-hidden="true"></span>
-      <span>Instant Browser Play · {isPortrait ? "Portrait" : "Landscape"}</span>
+<section class="player" aria-label={`Play ${game.name}`}>
+  <div class:list={["stage", game.orientation === "portrait" ? "tall" : "flat"]} data-stage data-src={game.gameUrl} data-title={game.name}>
+    <img class="back" src={icon} alt="" />
+    <button class="start" type="button" data-start aria-label={`Play ${game.name}`}>
+      <img src={icon} alt="" />
+      <span class="btn">Play</span>
+    </button>
+    <div class="overlay" data-loading hidden>
+      <div class="game-spinner" aria-hidden="true"></div>
+      <p>Loading {game.name}…</p>
     </div>
-    <div class="game-player-actions">
-      <button class="player-btn" type="button" data-player-reload>
-        ↻ Restart
-      </button>
-      <button class="player-btn" type="button" data-player-expand aria-pressed="false">
-        ⛶ Fullscreen
-      </button>
+    <div class="overlay" data-fallback hidden>
+      <h3>Having trouble loading {game.name}?</h3>
+      <p>Some games take a moment or block embedded playback in certain browsers.</p>
+      <button class="btn" type="button" data-reload>Try again</button>
+      <a class="btn" href={game.gameUrl} target="_blank" rel="noreferrer">Open game in new tab ↗</a>
     </div>
+    <button class="btn leave" type="button" data-leave aria-label="Exit full screen">✕</button>
   </div>
-
-  <div class="game-stage-wrap">
-    <div class={`game-stage-frame ${isPortrait ? "is-portrait" : "is-landscape"}`}>
-      <div class="game-loading-overlay" data-player-loading>
-        <div class="game-spinner" aria-hidden="true"></div>
-        <p>Loading {game.name}…</p>
-      </div>
-
-      <div class="game-fallback-overlay" data-player-fallback hidden>
-        <h3>Having trouble loading {game.name}?</h3>
-        <p>
-          Some games take a moment or block embedded playback in certain browsers.
-        </p>
-        <div class="game-player-actions">
-          <button class="player-btn" type="button" data-player-retry>
-            Try again
-          </button>
-          <a
-            class="player-btn"
-            href={game.gameUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Open game in new tab ↗
-          </a>
-        </div>
-      </div>
-
-      <iframe
-        id="game-iframe"
-        title={game.name}
-        src={game.gameUrl}
-        loading="eager"
-        allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write"
-        allowfullscreen
-        referrerpolicy="strict-origin-when-cross-origin"
-      ></iframe>
-    </div>
+  <div class="bar">
+    <img src={icon} alt="" />
+    <h1>{game.name}</h1>
+    <button class="btn" type="button" data-reload data-restart hidden>↻ Restart</button>
+    <button class="btn" type="button" data-full>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7V2h5M13 2h5v5M18 13v5h-5M7 18H2v-5"></path></svg>
+      Full screen
+    </button>
   </div>
 </section>
 
 <script is:inline>
   (() => {
-    const card = document.getElementById("game-player");
-    const iframe = document.getElementById("game-iframe");
-    const loading = card?.querySelector("[data-player-loading]");
-    const fallback = card?.querySelector("[data-player-fallback]");
-    const reloadBtn = card?.querySelector("[data-player-reload]");
-    const retryBtn = card?.querySelector("[data-player-retry]");
-    const expandBtn = card?.querySelector("[data-player-expand]");
-    if (!card || !iframe) return;
+    const stage = document.querySelector("[data-stage]");
+    const player = stage.closest(".player");
+    const loading = stage.querySelector("[data-loading]");
+    const fallback = stage.querySelector("[data-fallback]");
+    let timer;
 
-    let loadTimer = null;
-    const startLoadWatch = () => {
-      if (loading) loading.hidden = false;
-      if (fallback) fallback.hidden = true;
-      window.clearTimeout(loadTimer);
-      loadTimer = window.setTimeout(() => {
-        if (loading && !loading.hidden) {
-          loading.hidden = true;
-          if (fallback) fallback.hidden = false;
-        }
-      }, 15000);
+    const run = () => {
+      stage.querySelector("iframe")?.remove();
+      stage.querySelector("[data-start]")?.remove();
+      loading.hidden = false;
+      fallback.hidden = true;
+      player.querySelector("[data-restart]").hidden = false;
+
+      const frame = document.createElement("iframe");
+      frame.title = stage.dataset.title;
+      frame.allow = "autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-write";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      clearTimeout(timer);
+      timer = setTimeout(() => { loading.hidden = true; fallback.hidden = false; }, 15000);
+      frame.onload = () => { clearTimeout(timer); loading.hidden = true; fallback.hidden = true; frame.focus(); };
+      frame.src = stage.dataset.src;
+      stage.prepend(frame);
     };
 
-    iframe.addEventListener("load", () => {
-      window.clearTimeout(loadTimer);
-      if (loading) loading.hidden = true;
-      if (fallback) fallback.hidden = true;
-    });
-
-    iframe.addEventListener("error", () => {
-      window.clearTimeout(loadTimer);
-      if (loading) loading.hidden = true;
-      if (fallback) fallback.hidden = false;
-    });
-
-    const reloadGame = () => {
-      startLoadWatch();
-      const src = iframe.getAttribute("src");
-      if (src) {
-        iframe.setAttribute("src", src);
-      }
+    const shrink = () => {
+      if (document.fullscreenElement) document.exitFullscreen();
+      stage.classList.remove("full");
+      document.body.style.overflow = "";
+    };
+    const grow = async () => {
+      if (stage.querySelector("[data-start]")) run();
+      // where the browser refuses full screen (iPhone), the game fills the page instead
+      try { await stage.requestFullscreen(); return; } catch {}
+      stage.classList.add("full");
+      document.body.style.overflow = "hidden";
     };
 
-    reloadBtn?.addEventListener("click", reloadGame);
-    retryBtn?.addEventListener("click", reloadGame);
-
-    const setExpanded = (expanded) => {
-      card.classList.toggle("is-expanded", expanded);
-      document.body.style.overflow = expanded ? "hidden" : "";
-      if (expandBtn) {
-        expandBtn.setAttribute("aria-pressed", String(expanded));
-        expandBtn.textContent = expanded ? "✕ Exit" : "⛶ Fullscreen";
-      }
-    };
-
-    expandBtn?.addEventListener("click", async () => {
-      const isExpanded = card.classList.contains("is-expanded");
-      if (!isExpanded && card.requestFullscreen) {
-        try {
-          await card.requestFullscreen();
-          setExpanded(true);
-          return;
-        } catch {
-          // Fall back to CSS theater overlay (e.g. iOS Safari)
-        }
-      } else if (isExpanded && document.fullscreenElement) {
-        try {
-          await document.exitFullscreen();
-        } catch {
-          // ignore
-        }
-      }
-      setExpanded(!isExpanded);
-    });
-
-    document.addEventListener("fullscreenchange", () => {
-      if (!document.fullscreenElement && card.classList.contains("is-expanded")) {
-        setExpanded(false);
-      }
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && card.classList.contains("is-expanded")) {
-        setExpanded(false);
-      }
-    });
-
-    startLoadWatch();
+    stage.querySelector("[data-start]").addEventListener("click", run);
+    player.querySelectorAll("[data-reload]").forEach((b) => b.addEventListener("click", run));
+    player.querySelector("[data-full]").addEventListener("click", grow);
+    stage.querySelector("[data-leave]").addEventListener("click", shrink);
+    addEventListener("keydown", (e) => e.key === "Escape" && shrink());
   })();
 </script>

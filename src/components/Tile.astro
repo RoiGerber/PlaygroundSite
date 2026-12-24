@@ -1,0 +1,16 @@
+---
+import { getClipUrl, getIconUrl, type Game } from "../lib/games";
+
+interface Props {
+  game: Game;
+  big?: boolean;
+  side?: boolean;
+}
+
+const { game, big = false, side = false } = Astro.props;
+---
+
+<a class:list={["tile", { big, "side-copy": side }]} href={`/games/${game.slug}`} data-name={game.name.toLowerCase()} data-clip={getClipUrl(game)}>
+  <img src={getIconUrl(game)} alt={game.name} width="320" height="320" loading="lazy" />
+  <b>{game.name}</b>
+</a>

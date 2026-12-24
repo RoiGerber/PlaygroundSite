@@ -229,4 +229,5 @@ document.querySelectorAll(".faq-item button").forEach((button) => {
   });
 });
 
-document.getElementById("current-year").textContent = new Date().getFullYear();
+const year = document.getElementById("current-year");
+if (year) year.textContent = new Date().getFullYear();

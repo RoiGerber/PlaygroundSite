@@ -2,52 +2,64 @@
 import { APP_STORE_URL, GOOGLE_PLAY_URL } from "../lib/games";
 
 interface Props {
-  isHome?: boolean;
+  minimal?: boolean;
 }
 
-const { isHome = false } = Astro.props;
-const prefix = isHome ? "" : "/";
+const { minimal = false } = Astro.props;
 ---
 
-<footer class="site-footer">
-  <div class="footer-main">
-    <div>
-      <a class="brand" href={isHome ? "#top" : "/"}>
-        <span class="brand-mark" aria-hidden="true">
-          <img src="/assets/images/favicon.png" alt="" />
-        </span>
-        <span>playground</span>
-      </a>
-      <p>Swipe. Play. Repeat.</p>
+{minimal ? (
+  <footer class="wall-footer">
+    <div class="wrap">
+      <span class="word">playground</span>
+      <a href="https://www.playground-developers.com" target="_blank" rel="noreferrer">For developers</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/account-deletion">Account deletion</a>
+      <a href="/child-safety">Child safety</a>
+      <span>© {new Date().getFullYear()} Playground</span>
     </div>
-    <div class="footer-links">
+  </footer>
+) : (
+  <footer class="site-footer">
+    <div class="footer-main">
       <div>
-        <strong>Explore</strong>
-        <a href="/games">Games</a>
-        <a href={`${prefix}#contact`}>Contact</a>
-        <a href={`${prefix}#faq`}>FAQ</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/account-deletion">Account deletion</a>
-        <a href="/child-safety">Child safety</a>
-      </div>
-      <div>
-        <strong>Creators</strong>
-        <a href="https://www.playground-developers.com" target="_blank" rel="noreferrer">
-          Developer portal
+        <a class="brand" href="/">
+          <span class="brand-mark" aria-hidden="true">
+            <img src="/assets/images/favicon.png" alt="" />
+          </span>
+          <span>playground</span>
         </a>
-        <a href="https://www.playground-developers.com/#requirements" target="_blank" rel="noreferrer">
-          Requirements
-        </a>
+        <p>Swipe. Play. Repeat.</p>
       </div>
-      <div>
-        <strong>Get the app</strong>
-        <a href={APP_STORE_URL} target="_blank" rel="noreferrer">App Store ↗</a>
-        <a href={GOOGLE_PLAY_URL} target="_blank" rel="noreferrer">Google Play ↗</a>
+      <div class="footer-links">
+        <div>
+          <strong>Explore</strong>
+          <a href="/games">Games</a>
+          <a href={`/about#contact`}>Contact</a>
+          <a href={`/about#faq`}>FAQ</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/account-deletion">Account deletion</a>
+          <a href="/child-safety">Child safety</a>
+        </div>
+        <div>
+          <strong>Creators</strong>
+          <a href="https://www.playground-developers.com" target="_blank" rel="noreferrer">
+            Developer portal
+          </a>
+          <a href="https://www.playground-developers.com/#requirements" target="_blank" rel="noreferrer">
+            Requirements
+          </a>
+        </div>
+        <div>
+          <strong>Get the app</strong>
+          <a href={APP_STORE_URL} target="_blank" rel="noreferrer">App Store ↗</a>
+          <a href={GOOGLE_PLAY_URL} target="_blank" rel="noreferrer">Google Play ↗</a>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="footer-bottom">
-    <span>© <span id="current-year">2026</span> Playground. All rights reserved.</span>
-    <span>Made for play.</span>
-  </div>
-</footer>
+    <div class="footer-bottom">
+      <span>© <span id="current-year">2026</span> Playground. All rights reserved.</span>
+      <span>Made for play.</span>
+    </div>
+  </footer>
+)}

@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import GameEmbedPlayer from "../../components/GameEmbedPlayer.astro";
-import GameGrid from "../../components/GameGrid.astro";
-import AppDownloadBanner from "../../components/AppDownloadBanner.astro";
+import Tile from "../../components/Tile.astro";
+import StoreButtons from "../../components/StoreButtons.astro";
 import {
   SITE_URL,
   getAllGames,
@@ -40,7 +40,8 @@ const targetPath = retired ? `/games/${retired.redirectToSlug}` : "";
 const seo = game ? getGameSeo(game) : null;
 const keywords = game ? getGameKeywords(game) : [];
 const paragraphs = game ? getDescriptionParagraphs(game.description) : [];
-const relatedGames = game ? getRelatedGames(game, 4) : [];
+const relatedGames = game ? getRelatedGames(game, 36) : [];
+const nearGames = relatedGames.slice(0, 4);
 const gamePageUrl = game ? `${SITE_URL}/games/${game.slug}` : "";
 
 const nameInPrimary =
@@ -152,9 +153,8 @@ const structuredData = game && seo
         description={seo.seoDescription}
         ogImage={game.thumbnailUrl || "/social-card.svg"}
         canonicalPath={`/games/${game.slug}`}
-        bodyClass="games-page"
-        solidHeader={true}
-        activeNav="games"
+        bodyClass="wall-page"
+        header="search"
       >
         <script
           type="application/ld+json"
@@ -162,7 +162,7 @@ const structuredData = game && seo
           set:html={JSON.stringify(structuredData)}
         />
 
-        <main class="games-main" id="main">
+        <main class="wrap play-main" id="main">
           <nav class="games-breadcrumbs" aria-label="Breadcrumb">
             <a href="/">Home</a>
             <span aria-hidden="true">/</span>
@@ -173,55 +173,50 @@ const structuredData = game && seo
             <span aria-current="page">{game.name}</span>
           </nav>
 
-          <div class="game-play-header">
-            <div>
-              <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
-                {game.category}
-              </a>
-              <h1>{game.name}</h1>
-              <p class="game-play-subtitle">{subtitleText}</p>
-            </div>
-          </div>
-
-          <GameEmbedPlayer game={game} />
-
-          <div class="game-details-layout">
-            <section class="game-panel" aria-label="About and instructions">
-              <h2>About {game.name}</h2>
-              <div class="game-description-body">
-                {
-                  paragraphs.length > 0 ? (
-                    paragraphs.map((text) => <p>{text}</p>)
-                  ) : (
-                    <p>
-                      Jump straight into {game.name} in your browser—no downloads or sign-in required.
-                    </p>
-                  )
-                }
-              </div>
-
-              <div class="game-topics">
-                <span class="game-topics-label">Popular Searches &amp; Topics</span>
-                <div class="game-topics-list">
-                  {keywords.map((kw) => <span class="game-topic-tag">{kw}</span>)}
+          <div class="top">
+            <GameEmbedPlayer game={game} />
+            <aside class="side">
+              <section class="get" id="app">
+                <h2>Play it on your phone</h2>
+                <StoreButtons />
+                <div class="qr">
+                  <img src="/media/qr.png" alt="QR code that opens the-playground.app" width="124" height="124" />
+                  <span>Scan to get the free app</span>
                 </div>
-              </div>
-            </section>
-
-            <AppDownloadBanner
-              heading="Play more games like this on Playground"
-              body="Discover new games in a TikTok-style swipeable feed and play instantly on iOS and Android."
-            />
+              </section>
+              <div class="near">{nearGames.map((g) => <Tile game={g} />)}</div>
+            </aside>
           </div>
 
-          <section class="related-section" aria-label="Related games">
-            <div class="related-header">
-              <h2>Related Games</h2>
-              <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
-                More {game.category} →
-              </a>
+          <section class="under" aria-label="About and instructions">
+            <h2>About {game.name}</h2>
+            <p class="game-play-subtitle">{subtitleText}</p>
+            <a class="game-category-link" href={`/categories/${game.categorySlug}`}>{game.category}</a>
+            <div class="game-description-body">
+              {
+                paragraphs.length > 0 ? (
+                  paragraphs.map((text) => <p>{text}</p>)
+                ) : (
+                  <p>Jump straight into {game.name} in your browser—no downloads or sign-in required.</p>
+                )
+              }
             </div>
-            <GameGrid games={relatedGames} />
+            <div class="game-topics">
+              <span class="game-topics-label">Popular Searches &amp; Topics</span>
+              <div class="game-topics-list">
+                {keywords.map((kw) => <span class="game-topic-tag">{kw}</span>)}
+              </div>
+            </div>
+          </section>
+
+          <section class="rest" aria-label="Related games">
+            <div class="related-header">
+              <h2>More games</h2>
+              <a class="game-category-link" href={`/categories/${game.categorySlug}`}>More {game.category} →</a>
+            </div>
+            <div class="grid">
+              {relatedGames.map((g, n) => <Tile game={g} side={n < 4} />)}
+            </div>
           </section>
         </main>
       </BaseLayout>

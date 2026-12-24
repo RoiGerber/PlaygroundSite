@@ -3,32 +3,80 @@ import { APP_STORE_URL } from "../lib/games";
 
 interface Props {
   solid?: boolean;
-  isHome?: boolean;
+  variant?: "nav" | "search";
   activeNav?: string;
 }
 
-const { solid = false, isHome = false, activeNav = "" } = Astro.props;
-const prefix = isHome ? "" : "/";
+const { solid = false, variant = "nav", activeNav = "" } = Astro.props;
 const navItems = [
   { label: "Games", href: "/games", key: "games" },
-  { label: "Discover", href: `${prefix}#discover`, key: "discover" },
-  { label: "Creators", href: `${prefix}#creators`, key: "creators" },
-  { label: "FAQ", href: `${prefix}#faq`, key: "faq" },
-  { label: "Contact", href: `${prefix}#contact`, key: "contact" },
+  { label: "Discover", href: `/about#discover`, key: "discover" },
+  { label: "Creators", href: `/about#creators`, key: "creators" },
+  { label: "FAQ", href: `/about#faq`, key: "faq" },
+  { label: "Contact", href: `/about#contact`, key: "contact" },
   { label: "Privacy", href: "/privacy", key: "privacy" },
 ];
 ---
 
-<header class={`site-header${solid ? " site-header-solid" : ""}`} id="top">
-  <div class="nav-shell">
-    <a class="brand" href={isHome ? "#top" : "/"} aria-label="Playground home">
-      <span class="brand-mark" aria-hidden="true">
+{variant === "search" ? (
+  <header class="topbar" id="top">
+    <div class="wrap">
+      <a class="logo" href="/" aria-label="Playground home">
         <img src="/assets/images/favicon.png" alt="" />
-      </span>
-      <span>playground</span>
-    </a>
-
-    <nav class="desktop-nav" aria-label="Main navigation">
+        <span class="word">playground</span>
+      </a>
+      <form class="search" action="/" method="get" role="search">
+        <input id="q" name="q" type="search" placeholder="Search games" aria-label="Search games" autocomplete="off" />
+      </form>
+      <a class="btn" data-get-app href={APP_STORE_URL} target="_blank" rel="noreferrer">Get the app</a>
+    </div>
+  </header>
+) : (
+  <header class={`site-header${solid ? " site-header-solid" : ""}`} id="top">
+    <div class="nav-shell">
+      <a class="brand" href="/" aria-label="Playground home">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="/assets/images/favicon.png" alt="" />
+        </span>
+        <span>playground</span>
+      </a>
+  
+      <nav class="desktop-nav" aria-label="Main navigation">
+        {
+          navItems.map((item) => (
+            <a
+              href={item.href}
+              aria-current={activeNav === item.key ? "page" : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+  
+      <div class="nav-actions">
+        <a
+          class="button button-small button-light"
+          href={APP_STORE_URL}
+          target="_blank"
+          rel="noreferrer"
+        >
+          Get the app
+          <span aria-hidden="true">↗</span>
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
       {
         navItems.map((item) => (
           <a
@@ -40,39 +88,5 @@ const navItems = [
         ))
       }
     </nav>
-
-    <div class="nav-actions">
-      <a
-        class="button button-small button-light"
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noreferrer"
-      >
-        Get the app
-        <span aria-hidden="true">↗</span>
-      </a>
-      <button
-        class="menu-toggle"
-        type="button"
-        aria-label="Open menu"
-        aria-expanded="false"
-        aria-controls="mobile-menu"
-      >
-        <span></span><span></span>
-      </button>
-    </div>
-  </div>
-
-  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
-    {
-      navItems.map((item) => (
-        <a
-          href={item.href}
-          aria-current={activeNav === item.key ? "page" : undefined}
-        >
-          {item.label}
-        </a>
-      ))
-    }
-  </nav>
-</header>
+  </header>
+)}

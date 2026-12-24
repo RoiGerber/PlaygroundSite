@@ -16,6 +16,7 @@ export const GET: APIRoute = () => {
   const urls: Array<{ loc: string; lastmod?: string; priority: string }> = [
     { loc: `${SITE_URL}/`, priority: "1.0" },
     { loc: `${SITE_URL}/games`, priority: "0.9" },
+    { loc: `${SITE_URL}/about`, priority: "0.7" },
     ...categories.map((cat) => ({
       loc: `${SITE_URL}/categories/${cat.slug}`,
       priority: "0.8",

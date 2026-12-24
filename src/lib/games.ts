@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import rawGames from "../data/games.json";
 import rawSimilarities from "../data/game-similarities.json";
 import rawGameSeo from "../data/game-seo.json";
@@ -157,3 +159,15 @@ export const APP_STORE_URL =
   "https://apps.apple.com/app/apple-store/id6761606423?pt=128737540&ct=PLAYGROUNDSITE1&mt=8";
 export const GOOGLE_PLAY_URL =
   "https://play.google.com/store/apps/details?id=com.roigerber.gargearmobile";
+
+// Icons and hover clips live in public/media, one file per slug.
+const media = (path: string) => existsSync(join(process.cwd(), "public", path)) ? `/${path}` : null;
+
+/** A new game with no local icon falls back to its thumbnail. */
+export function getIconUrl(game: Game): string {
+  return media(`media/icons/${game.slug}.webp`) ?? game.thumbnailUrl;
+}
+
+export function getClipUrl(game: Game): string | null {
+  return media(`media/clips/${game.slug}.mp4`);
+}

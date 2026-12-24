@@ -1,0 +1,21 @@
+---
+import StoreButtons from "./StoreButtons.astro";
+---
+
+<dialog class="app-dialog" id="app-dialog" aria-labelledby="app-dialog-title">
+  <div class="app-dialog-card">
+    <button class="app-dialog-close" type="button" data-close aria-label="Close">✕</button>
+    <div class="app-dialog-copy">
+      <h2 id="app-dialog-title">Take every game with you</h2>
+      <p>One free app. Swipe through the feed and start playing right away, with nothing else to install.</p>
+      <StoreButtons />
+      <div class="qr">
+        <img src="/media/qr.png" alt="QR code that opens the-playground.app" width="112" height="112" loading="lazy" />
+        <span>Scan to download</span>
+      </div>
+    </div>
+    <div class="handset">
+      <video src="/media/feed.mp4" muted loop playsinline preload="none" aria-label="Games swiping by in the Playground app"></video>
+    </div>
+  </div>
+</dialog>

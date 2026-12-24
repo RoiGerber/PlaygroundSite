@@ -2,6 +2,7 @@
 ---
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
+import AppDialog from "../components/AppDialog.astro";
 import { SITE_URL } from "../lib/games";
 import "../styles/games.css";
 
@@ -14,7 +15,8 @@ interface Props {
   canonicalPath?: string;
   bodyClass?: string;
   solidHeader?: boolean;
-  isHome?: boolean;
+  header?: "nav" | "search";
+  minimalFooter?: boolean;
   activeNav?: string;
 }
 
@@ -27,7 +29,8 @@ const {
   canonicalPath,
   bodyClass = "",
   solidHeader = true,
-  isHome = false,
+  header = "nav",
+  minimalFooter = false,
   activeNav = "",
 } = Astro.props;
 
@@ -44,7 +47,7 @@ const resolvedOgImage = ogImage.startsWith("http")
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#09090b" />
+    <meta name="theme-color" content="#ffffff" />
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
     <meta property="og:title" content={ogTitle} />
@@ -66,17 +69,20 @@ const resolvedOgImage = ogImage.startsWith("http")
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/wall.css" />
     <script src="/script.js" defer></script>
+    <script src="/tiles.js" defer></script>
     <slot name="head" />
   </head>
   <body class={bodyClass}>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <SiteHeader solid={solidHeader} isHome={isHome} activeNav={activeNav} />
+    <SiteHeader solid={solidHeader} variant={header} activeNav={activeNav} />
 
     <slot />
 
-    <SiteFooter isHome={isHome} />
+    <SiteFooter minimal={minimalFooter} />
+    {header === "search" && <AppDialog />}
 
     <!-- Vercel Web Analytics -->
     <script>
