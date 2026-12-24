@@ -1,5 +1,5 @@
 ---
-import { getIconUrl, type Game } from "../lib/games";
+import { APP_STORE_URL, getIconUrl, type Game } from "../lib/games";
 
 interface Props {
   game: Game;
@@ -26,7 +26,11 @@ const icon = getIconUrl(game);
       <button class="btn" type="button" data-reload>Try again</button>
       <a class="btn" href={game.gameUrl} target="_blank" rel="noreferrer">Open game in new tab ↗</a>
     </div>
-    <button class="btn leave" type="button" data-leave aria-label="Exit full screen">✕</button>
+    <div class="fsbar">
+      <button type="button" data-leave aria-label="Exit full screen">✕ Exit</button>
+      <span>{game.name}</span>
+      <a data-get-app href={APP_STORE_URL} target="_blank" rel="noreferrer">Get the app</a>
+    </div>
   </div>
   <div class="bar">
     <img src={icon} alt="" />
@@ -72,16 +76,19 @@ const icon = getIconUrl(game);
     };
     const grow = async () => {
       if (stage.querySelector("[data-start]")) run();
-      // where the browser refuses full screen (iPhone), the game fills the page instead
-      try { await stage.requestFullscreen(); return; } catch {}
+      // Fill the window first, so the game and its top bar are full screen even where
+      // the browser refuses or ignores the real full screen (iPhone, in-app browsers)
       stage.classList.add("full");
       document.body.style.overflow = "hidden";
+      try { await stage.requestFullscreen(); } catch {}
     };
+    // leaving real full screen (Esc, the back gesture) leaves the filled view too
+    document.addEventListener("fullscreenchange", () => document.fullscreenElement || shrink());
 
-    stage.querySelector("[data-start]").addEventListener("click", run);
+    stage.querySelector("[data-start]").addEventListener("click", grow); // Play goes straight to full screen
     player.querySelectorAll("[data-reload]").forEach((b) => b.addEventListener("click", run));
     player.querySelector("[data-full]").addEventListener("click", grow);
     stage.querySelector("[data-leave]").addEventListener("click", shrink);
-    addEventListener("keydown", (e) => e.key === "Escape" && shrink());
+    addEventListener("keydown", (e) => e.key === "Escape" && !document.querySelector("dialog[open]") && shrink());
   })();
 </script>

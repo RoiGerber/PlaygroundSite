@@ -63,16 +63,40 @@
     const clip = dialog.querySelector("video");
     const open = () => {
       dialog.showModal();
+      sessionStorage.setItem("app-shown", "1");
       if (!calm) clip.play().catch(() => {});
     };
     document.querySelectorAll("[data-get-app]").forEach((link) => link.addEventListener("click", (event) => {
       event.preventDefault();
       open();
     }));
-    // On phones it also opens on arrival, but not when moving around inside the site
+    // On phones it also opens by itself, once per visit: after two minutes on the site,
+    // and only for someone who has scrolled or played
+    const WAIT = 2 * 60 * 1000;
+    const store = sessionStorage;
     const arrived = !document.referrer.startsWith(location.origin + "/")
       && performance.getEntriesByType("navigation")[0]?.type !== "back_forward";
-    if (arrived && matchMedia("(max-width: 620px)").matches) open();
+    if (arrived) ["app-shown", "engaged", "visit-start"].forEach((k) => store.removeItem(k));
+    if (!store.getItem("visit-start")) store.setItem("visit-start", Date.now());
+    const left = () => WAIT - (Date.now() - store.getItem("visit-start"));
+    const phone = matchMedia("(max-width: 620px)");
+    const running = () => {
+      const game = document.querySelector(".stage iframe");
+      return !!game && game.getBoundingClientRect().bottom > 0; // never cover a game that is on screen
+    };
+    const offer = () => {
+      if (!phone.matches || dialog.open || store.getItem("app-shown")) return;
+      if (!store.getItem("engaged") || left() > 0 || running()) return;
+      open();
+    };
+    addEventListener("scroll", () => {
+      if (scrollY > 500) store.setItem("engaged", "1");
+      offer();
+    }, { passive: true });
+    document.querySelector(".player")?.addEventListener("click", () => {
+      if (document.querySelector(".stage iframe")) store.setItem("engaged", "1");
+    });
+    setTimeout(offer, Math.max(left(), 0));
     dialog.addEventListener("close", () => clip.pause());
     // the close button, or a click on the dimmed page around the card
     dialog.addEventListener("click", (e) => {
