@@ -10,162 +10,222 @@ import {
   getGameKeywords,
   getGameSeo,
   getRelatedGames,
+  getRetiredGames,
   type Game,
+  type RetiredGame,
 } from "../../lib/games";
 
 export function getStaticPaths() {
-  return getAllGames().map((game) => ({
+  const activePaths = getAllGames().map((game) => ({
     params: { slug: game.slug },
-    props: { game },
+    props: { game, retired: null },
   }));
+
+  const retiredPaths = getRetiredGames().map((retired) => ({
+    params: { slug: retired.slug },
+    props: { game: null, retired },
+  }));
+
+  return [...activePaths, ...retiredPaths];
 }
 
 interface Props {
-  game: Game;
+  game: Game | null;
+  retired: RetiredGame | null;
 }
 
-const { game } = Astro.props;
-const seo = getGameSeo(game);
-const keywords = getGameKeywords(game);
-const paragraphs = getDescriptionParagraphs(game.description);
-const relatedGames = getRelatedGames(game, 4);
-const gamePageUrl = `${SITE_URL}/games/${game.slug}`;
+const { game, retired } = Astro.props;
 
-const nameInPrimary = seo.primaryKeyword
-  .toLowerCase()
-  .includes(game.name.toLowerCase());
-const subtitleText = nameInPrimary
-  ? `${seo.primaryKeyword.charAt(0).toUpperCase() + seo.primaryKeyword.slice(1)} free in your browser — no download or sign-in required.`
-  : `Play ${game.name} (${seo.primaryKeyword}) free in your browser — no download or sign-in required.`;
+const targetPath = retired ? `/games/${retired.redirectToSlug}` : "";
+const seo = game ? getGameSeo(game) : null;
+const keywords = game ? getGameKeywords(game) : [];
+const paragraphs = game ? getDescriptionParagraphs(game.description) : [];
+const relatedGames = game ? getRelatedGames(game, 4) : [];
+const gamePageUrl = game ? `${SITE_URL}/games/${game.slug}` : "";
 
-const structuredData = [
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    name: game.name,
-    description: seo.seoDescription,
-    genre: game.category,
-    keywords: keywords.join(", "),
-    url: gamePageUrl,
-    image: game.thumbnailUrl || `${SITE_URL}/social-card.svg`,
-    applicationCategory: "Game",
-    operatingSystem: "Any (Web Browser)",
-    playMode: "SinglePlayer",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-    },
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
+const nameInPrimary =
+  game && seo
+    ? seo.primaryKeyword.toLowerCase().includes(game.name.toLowerCase())
+    : false;
+const subtitleText =
+  game && seo
+    ? nameInPrimary
+      ? `${seo.primaryKeyword.charAt(0).toUpperCase() + seo.primaryKeyword.slice(1)} free in your browser — no download or sign-in required.`
+      : `Play ${game.name} (${seo.primaryKeyword}) free in your browser — no download or sign-in required.`
+    : "";
+
+const structuredData = game && seo
+  ? [
       {
-        "@type": "ListItem",
-        position: 1,
-        name: "Home",
-        item: SITE_URL,
-      },
-      {
-        "@type": "ListItem",
-        position: 2,
-        name: "Games",
-        item: `${SITE_URL}/games`,
-      },
-      {
-        "@type": "ListItem",
-        position: 3,
-        name: game.category,
-        item: `${SITE_URL}/categories/${game.categorySlug}`,
-      },
-      {
-        "@type": "ListItem",
-        position: 4,
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
         name: game.name,
-        item: gamePageUrl,
+        description: seo.seoDescription,
+        genre: game.category,
+        keywords: keywords.join(", "),
+        url: gamePageUrl,
+        image: game.thumbnailUrl || `${SITE_URL}/social-card.svg`,
+        applicationCategory: "Game",
+        operatingSystem: "Any (Web Browser)",
+        playMode: "SinglePlayer",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+          availability: "https://schema.org/InStock",
+        },
       },
-    ],
-  },
-];
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Games",
+            item: `${SITE_URL}/games`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: game.category,
+            item: `${SITE_URL}/categories/${game.categorySlug}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 4,
+            name: game.name,
+            item: gamePageUrl,
+          },
+        ],
+      },
+    ]
+  : null;
 ---
 
-<BaseLayout
-  title={seo.seoTitle}
-  description={seo.seoDescription}
-  ogImage={game.thumbnailUrl || "/social-card.svg"}
-  canonicalPath={`/games/${game.slug}`}
-  bodyClass="games-page"
-  solidHeader={true}
-  activeNav="games"
->
-  <script
-    type="application/ld+json"
-    slot="head"
-    set:html={JSON.stringify(structuredData)}
-  />
+{
+  retired ? (
+    <BaseLayout
+      title={`${retired.name} — Redirecting to ${retired.redirectToName} | Playground`}
+      description={`${retired.name} has moved. Play ${retired.redirectToName} free in your browser on Playground.`}
+      canonicalPath={targetPath}
+      bodyClass="games-page"
+      solidHeader={true}
+      activeNav="games"
+    >
+      <Fragment slot="head">
+        <meta name="robots" content="noindex, follow" />
+        <meta http-equiv="refresh" content={`0; url=${targetPath}`} />
+        <script
+          is:inline
+          define:vars={{ targetPath }}
+        >
+          window.location.replace(targetPath);
+        </script>
+      </Fragment>
 
-  <main class="games-main" id="main">
-    <nav class="games-breadcrumbs" aria-label="Breadcrumb">
-      <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="/games">Games</a>
-      <span aria-hidden="true">/</span>
-      <a href={`/categories/${game.categorySlug}`}>{game.category}</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">{game.name}</span>
-    </nav>
-
-    <div class="game-play-header">
-      <div>
-        <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
-          {game.category}
-        </a>
-        <h1>{game.name}</h1>
-        <p class="game-play-subtitle">{subtitleText}</p>
-      </div>
-    </div>
-
-    <GameEmbedPlayer game={game} />
-
-    <div class="game-details-layout">
-      <section class="game-panel" aria-label="About and instructions">
-        <h2>About {game.name}</h2>
-        <div class="game-description-body">
-          {
-            paragraphs.length > 0 ? (
-              paragraphs.map((text) => <p>{text}</p>)
-            ) : (
-              <p>
-                Jump straight into {game.name} in your browser—no downloads or sign-in required.
-              </p>
-            )
-          }
-        </div>
-
-        <div class="game-topics">
-          <span class="game-topics-label">Popular Searches &amp; Topics</span>
-          <div class="game-topics-list">
-            {keywords.map((kw) => <span class="game-topic-tag">{kw}</span>)}
+      <main class="games-main" id="main">
+        <div class="games-empty">
+          <span class="section-kicker">REDIRECTING</span>
+          <h1>{retired.name} has moved</h1>
+          <p>
+            Taking you to a similar game: <strong>{retired.redirectToName}</strong>.
+          </p>
+          <div class="discover-cta-row">
+            <a class="button button-light" href={targetPath}>
+              Play {retired.redirectToName} →
+            </a>
           </div>
         </div>
-      </section>
+      </main>
+    </BaseLayout>
+  ) : (
+    game &&
+    seo && (
+      <BaseLayout
+        title={seo.seoTitle}
+        description={seo.seoDescription}
+        ogImage={game.thumbnailUrl || "/social-card.svg"}
+        canonicalPath={`/games/${game.slug}`}
+        bodyClass="games-page"
+        solidHeader={true}
+        activeNav="games"
+      >
+        <script
+          type="application/ld+json"
+          slot="head"
+          set:html={JSON.stringify(structuredData)}
+        />
 
-      <AppDownloadBanner
-        heading="Play more games like this on Playground"
-        body="Discover new games in a TikTok-style swipeable feed and play instantly on iOS and Android."
-      />
-    </div>
+        <main class="games-main" id="main">
+          <nav class="games-breadcrumbs" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="/games">Games</a>
+            <span aria-hidden="true">/</span>
+            <a href={`/categories/${game.categorySlug}`}>{game.category}</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{game.name}</span>
+          </nav>
 
-    <section class="related-section" aria-label="Related games">
-      <div class="related-header">
-        <h2>Related Games</h2>
-        <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
-          More {game.category} →
-        </a>
-      </div>
-      <GameGrid games={relatedGames} />
-    </section>
-  </main>
-</BaseLayout>
+          <div class="game-play-header">
+            <div>
+              <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
+                {game.category}
+              </a>
+              <h1>{game.name}</h1>
+              <p class="game-play-subtitle">{subtitleText}</p>
+            </div>
+          </div>
+
+          <GameEmbedPlayer game={game} />
+
+          <div class="game-details-layout">
+            <section class="game-panel" aria-label="About and instructions">
+              <h2>About {game.name}</h2>
+              <div class="game-description-body">
+                {
+                  paragraphs.length > 0 ? (
+                    paragraphs.map((text) => <p>{text}</p>)
+                  ) : (
+                    <p>
+                      Jump straight into {game.name} in your browser—no downloads or sign-in required.
+                    </p>
+                  )
+                }
+              </div>
+
+              <div class="game-topics">
+                <span class="game-topics-label">Popular Searches &amp; Topics</span>
+                <div class="game-topics-list">
+                  {keywords.map((kw) => <span class="game-topic-tag">{kw}</span>)}
+                </div>
+              </div>
+            </section>
+
+            <AppDownloadBanner
+              heading="Play more games like this on Playground"
+              body="Discover new games in a TikTok-style swipeable feed and play instantly on iOS and Android."
+            />
+          </div>
+
+          <section class="related-section" aria-label="Related games">
+            <div class="related-header">
+              <h2>Related Games</h2>
+              <a class="game-category-link" href={`/categories/${game.categorySlug}`}>
+                More {game.category} →
+              </a>
+            </div>
+            <GameGrid games={relatedGames} />
+          </section>
+        </main>
+      </BaseLayout>
+    )
+  )
+}

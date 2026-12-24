@@ -1,8 +1,17 @@
 import rawGames from "../data/games.json";
 import rawSimilarities from "../data/game-similarities.json";
 import rawGameSeo from "../data/game-seo.json";
+import rawRetiredGames from "../data/retired-games.json";
 
 export const SITE_URL = "https://www.the-playground.app";
+
+export interface RetiredGame {
+  id: string;
+  slug: string;
+  name: string;
+  redirectToSlug: string;
+  redirectToName: string;
+}
 
 export interface GameSeo {
   slug: string;
@@ -68,6 +77,13 @@ export function getGameKeywords(game: Game): string[] {
 
 export function getAllGames(): Game[] {
   return games;
+}
+
+export function getRetiredGames(): RetiredGame[] {
+  const activeSlugs = new Set(games.map((g) => g.slug));
+  return (rawRetiredGames as RetiredGame[]).filter(
+    (r) => !activeSlugs.has(r.slug) && activeSlugs.has(r.redirectToSlug)
+  );
 }
 
 export function getGameBySlug(slug: string): Game | undefined {

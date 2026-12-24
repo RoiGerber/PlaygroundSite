@@ -1,0 +1,16 @@
+[
+  {
+    "id": "1c14f80b-18d0-400b-aba1-3de06084046e",
+    "slug": "shark-tide",
+    "name": "Shark Tide",
+    "redirectToSlug": "stop-go",
+    "redirectToName": "STOP & GO"
+  },
+  {
+    "id": "6bcc3962-e323-49e7-9e0b-732fe41d0f74",
+    "slug": "sky-latch",
+    "name": "Sky Latch",
+    "redirectToSlug": "skylatch",
+    "redirectToName": "Skylatch"
+  }
+]
