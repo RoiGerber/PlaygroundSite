@@ -37,6 +37,18 @@
       ]
     }
   ],
+  "redirects": [
+    {
+      "source": "/games/shark-tide",
+      "destination": "/games/stop-go",
+      "statusCode": 301
+    },
+    {
+      "source": "/games/sky-latch",
+      "destination": "/games/skylatch",
+      "statusCode": 301
+    }
+  ],
   "rewrites": [
     {
       "source": "/share/:path*",
