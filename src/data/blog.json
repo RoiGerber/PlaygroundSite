@@ -1,0 +1,48 @@
+[
+  {
+    "slug": "sorting-and-tidy-up-puzzle-games",
+    "title": "6 Relaxing Sorting and Tidy-Up Puzzle Games to Play Free Online",
+    "description": "Sort shelves, pour colors and tidy messy rooms: six free sorting puzzles you can play in your browser, with screenshots and which ones have a timer.",
+    "image": "/media/blog/sorting/cover.webp",
+    "imageAlt": "Sort Mart, Clutter Club and Bottle Sort side by side",
+    "author": "Playground Team",
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "games": [
+      "sort-mart",
+      "clutter-club",
+      "bottle-sort",
+      "screw-art-sort"
+    ]
+  },
+  {
+    "slug": "games-like-risk",
+    "title": "Games Like Risk You Can Play Free in Your Browser",
+    "description": "Four free browser games for people who like Risk: turn-based and real-time conquest, tested without an account, with screenshots and honest downsides.",
+    "image": "/media/blog/risk/war-boards-title.webp",
+    "imageAlt": "War Boards title screen with armies across a world map",
+    "author": "Playground Team",
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "games": [
+      "war-boards",
+      "tower-war"
+    ]
+  },
+  {
+    "slug": "two-player-games-on-one-phone",
+    "title": "2 Player Games on One Phone: Free, No Download",
+    "description": "Six free two-player games you can share on one phone, tested at phone size: football, Connect Four, checkers, backgammon and more, with screenshots.",
+    "image": "/media/blog/two-player/war-boards.webp",
+    "imageAlt": "War Boards world map in the middle of a match",
+    "author": "Playground Team",
+    "published": "2026-12-28",
+    "updated": "2026-12-28",
+    "games": [
+      "flick-fc",
+      "connect-four",
+      "super-pongoal",
+      "war-boards"
+    ]
+  }
+]

@@ -1,0 +1,119 @@
+---
+import BlogPost from "../../layouts/BlogPost.astro";
+const img = "/media/blog/two-player";
+---
+
+<BlogPost slug="two-player-games-on-one-phone">
+  <p>
+    Two people, one phone, nothing to install. These six games all have a real two-player mode that
+    works in the browser. We opened each one at phone screen size and started a two-player game
+    before adding it. Four are on Playground and two are on <a href="https://poki.com/en/two-player" rel="noopener">Poki</a>.
+  </p>
+
+  <div class="blog-table">
+    <table>
+      <thead><tr><th>Game</th><th>How you share the phone</th><th>Pick it when</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#flick-fc">Flick FC</a></td><td>Take turns</td><td>You want football without fast thumbs</td></tr>
+        <tr><td><a href="#connect-four">Connect Four</a></td><td>Take turns</td><td>You want rules everyone knows</td></tr>
+        <tr><td><a href="#super-pongoal">Super Pongoal</a></td><td>Both at once</td><td>You want something loud and quick</td></tr>
+        <tr><td><a href="#checkers">Master Checkers</a></td><td>Take turns</td><td>You want a calm thinking game</td></tr>
+        <tr><td><a href="#backgammon">Backgammon Online</a></td><td>Take turns, phone sideways</td><td>You like luck mixed with strategy</td></tr>
+        <tr><td><a href="#war-boards">War Boards</a></td><td>Pass the phone, 2 to 6 people</td><td>You have a long evening or a group</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="flick-fc">1. Flick FC: finger football</h2>
+  <p>
+    Pull one of your five players back like a slingshot, aim along the guide line and let go. Choose
+    <strong>Play vs. Friend</strong>, and pick first to 3, 5 or 7 goals.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/flick-fc.webp`} alt="Flick FC pitch with an aiming line from a red player toward the ball" width="600" height="985" loading="lazy" />
+    <figcaption>Lining up a shot in Flick FC</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> leave someone near your own goal. A wild first flick often leaves it open.
+  <strong>Downside:</strong> it is turn based, so it feels slower than a real football game.</p>
+  <a class="blog-play" href="/games/flick-fc">Play Flick FC →</a>
+
+  <h2 id="connect-four">2. Connect Four: the one nobody has to learn</h2>
+  <p>
+    Tap a column to drop a disc, and get four in a row across, down or diagonally. The game starts
+    against the computer, so tap the mode button at the bottom and choose <strong>2 players</strong>.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/connect-four.webp`} alt="Connect Four board in two-player mode with red and yellow discs" width="600" height="1298" loading="lazy" />
+    <figcaption>A two-player round, red to move</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> the middle column is part of more winning lines than any other, so claim it early.
+  <strong>Downside:</strong> two careful players can draw.</p>
+  <a class="blog-play" href="/games/connect-four">Play Connect Four →</a>
+
+  <h2 id="super-pongoal">3. Super Pongoal: the goals move</h2>
+  <p>
+    A twist on air hockey: instead of a paddle, you drag your whole goal up and down to block the
+    ball. Choose <strong>Two Player</strong>, then set the ball, the field, the ball speed and the round time.
+  </p>
+  <figure>
+    <img src={`${img}/super-pongoal.webp`} alt="Super Pongoal football field with two movable goals and a goal being scored" width="1200" height="674" loading="lazy" />
+    <figcaption>One goal dragged out of position, and the ball went in</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> drift back to the middle after each block.
+  <strong>Downside:</strong> it is a landscape game, and two hands on a small phone get close.</p>
+  <a class="blog-play" href="/games/super-pongoal">Play Super Pongoal →</a>
+
+  <h2 id="checkers">4. Master Checkers: quiet and tactical</h2>
+  <p>
+    Classic draughts by Codethislab, hosted on Poki. Press play and choose the icon with two people.
+    It works with the phone upright, and each side has its own clock.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/master-checkers.webp`} alt="Master Checkers board at the start of a two-player game" width="600" height="815" loading="lazy" />
+    <figcaption>Screenshot: Master Checkers by Codethislab, on Poki</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> move your back row late. It stops your opponent from getting a king.</p>
+  <a class="blog-play" href="https://poki.com/en/g/master-checkers" rel="noopener">Play Master Checkers on Poki →</a>
+
+  <h2 id="backgammon">5. Backgammon Online: dice and nerve</h2>
+  <p>
+    Also by Codethislab on Poki. Turn the phone sideways, press play and pick the two-person icon.
+    Roll, move your checkers home and bear them off before your friend does.
+  </p>
+  <figure>
+    <img src={`${img}/backgammon.webp`} alt="Backgammon board set up for a two-player game" width="1200" height="726" loading="lazy" />
+    <figcaption>Screenshot: Backgammon Online by Codethislab, on Poki</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> try not to leave a checker alone where it can be hit.
+  <strong>Downside:</strong> it will not start with the phone upright.</p>
+  <a class="blog-play" href="https://poki.com/en/g/backgammon-html5" rel="noopener">Play Backgammon on Poki →</a>
+
+  <h2 id="war-boards">6. War Boards: conquer the world</h2>
+  <p>
+    A Risk-style game where you place armies, attack and move across a world map of 55 territories.
+    Tap <strong>Armies</strong> and set how many people are playing, from 2 to 6. Computer players can fill
+    other seats, and the game tells you when to pass the phone.
+  </p>
+  <figure>
+    <img src={`${img}/war-boards.webp`} alt="War Boards world map with four armies, two of them human players" width="1200" height="555" loading="lazy" />
+    <figcaption>Two people and two computer players on the world map</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> holding a whole region earns bonus armies. Start with a small one you can defend.
+  <strong>Downside:</strong> it is much longer than the others, and the map is busy on a small screen.</p>
+  <a class="blog-play" href="/games/war-boards">Play War Boards →</a>
+
+  <h2>Each on your own phone?</h2>
+  <p>
+    If you would rather team up from two devices, try <a href="/games/arrow-crown">Arrow Crown</a>, where
+    you share a code and defend a castle together, or <a href="/games/emberkite">Emberkite</a>, a space
+    shooter with online co-op.
+  </p>
+
+  <h2>Questions</h2>
+  <h3>Do I need to download anything?</h3>
+  <p>No. All six run in the phone's web browser.</p>
+  <h3>Do they need two phones or an account?</h3>
+  <p>No. The six games in the list are played on one screen, and we started each two-player game without signing in.</p>
+  <h3>Which is best for more than two people?</h3>
+  <p>War Boards, which takes up to six people passing one phone.</p>
+</BlogPost>

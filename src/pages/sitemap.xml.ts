@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import posts from "../data/blog.json";
 import { SITE_URL, getAllCategories, getAllGames } from "../lib/games";
 
 const escapeXml = (str: string) =>
@@ -17,6 +18,12 @@ export const GET: APIRoute = () => {
     { loc: `${SITE_URL}/`, priority: "1.0" },
     { loc: `${SITE_URL}/games`, priority: "0.9" },
     { loc: `${SITE_URL}/about`, priority: "0.7" },
+    { loc: `${SITE_URL}/blog`, priority: "0.7" },
+    ...posts.map((post) => ({
+      loc: `${SITE_URL}/blog/${post.slug}`,
+      lastmod: post.updated,
+      priority: "0.7",
+    })),
     ...categories.map((cat) => ({
       loc: `${SITE_URL}/categories/${cat.slug}`,
       priority: "0.8",

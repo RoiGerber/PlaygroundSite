@@ -1,0 +1,91 @@
+---
+import BlogPost from "../../layouts/BlogPost.astro";
+const img = "/media/blog/risk";
+---
+
+<BlogPost slug="games-like-risk">
+  <p>
+    What makes Risk fun is simple: grow your armies, pick your fights and do not stretch too thin.
+    These four free games all scratch that itch in a browser. We started a game of each on a
+    phone-sized screen without creating an account. Two are on Playground and two are elsewhere.
+  </p>
+
+  <div class="blog-table">
+    <table>
+      <thead><tr><th>Game</th><th>How it plays</th><th>Pick it when</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#war-boards">War Boards</a></td><td>Turn-based, phone sideways</td><td>You want the closest thing to the board game</td></tr>
+        <tr><td><a href="#dice-wars">Dice Wars</a></td><td>Turn-based</td><td>You want the rules in one minute</td></tr>
+        <tr><td><a href="#openfront">OpenFront</a></td><td>Real time, phone sideways</td><td>You want a huge map and a deeper game</td></tr>
+        <tr><td><a href="#tower-war">Tower War</a></td><td>Real time, phone upright</td><td>You have a few minutes and one thumb</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="war-boards">1. War Boards: the closest to the board game</h2>
+  <p>
+    You place armies, attack and then move, across a world map of 55 territories. Holding a whole
+    region earns bonus armies and you can trade card sets. Tap <strong>Armies</strong> to choose your
+    opponents: computer players, or up to six people passing one phone.
+  </p>
+  <figure>
+    <img src={`${img}/war-boards.webp`} alt="War Boards world map with numbered armies in four colors" width="1200" height="555" loading="lazy" />
+    <figcaption>The start of your turn: four armies to place</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> take a small region first and keep its borders strong.
+  <strong>Downside:</strong> the map is busy on a phone, and some of the other maps have to be unlocked with diamonds.</p>
+  <a class="blog-play" href="/games/war-boards">Play War Boards →</a>
+
+  <h2 id="dice-wars">2. Dice Wars: conquest stripped to the dice</h2>
+  <p>
+    A small classic from GameDesign, dated 2001. Pick from 2 to 8 players, tap one of your areas and
+    then a neighbor to attack. Both sides roll their whole stack and the higher total wins. When you
+    end your turn, your largest connected group of areas decides how many new dice you get.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/dice-wars.webp`} alt="Dice Wars hexagon map with colored areas and stacks of dice" width="600" height="600" loading="lazy" />
+    <figcaption>Screenshot: Dice Wars by GameDesign</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> connect your areas before you chase new ones.
+  <strong>Downside:</strong> it looks its age, and a bad roll can undo a good plan.</p>
+  <a class="blog-play" href="https://www.gamedesign.jp/games/dicewars/" rel="noopener">Play Dice Wars →</a>
+
+  <h2 id="openfront">3. OpenFront: a whole world in real time</h2>
+  <p>
+    Choose <strong>Solo</strong>, tap the map to pick where you start and expand outward while other
+    nations do the same. A slider sets how much of your army each attack uses, and you can put up
+    buildings as you grow. A tutorial walks you through the first moves.
+  </p>
+  <figure>
+    <img src={`${img}/openfront.webp`} alt="OpenFront map showing neighboring nations and their troop counts" width="1200" height="555" loading="lazy" />
+    <figcaption>Screenshot: OpenFront. The small red dot is a brand new nation</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> do not send everything in one attack, because your neighbors are watching.
+  <strong>Downside:</strong> it is the hardest of the four to read on a small screen.</p>
+  <a class="blog-play" href="https://openfront.io/" rel="noopener">Play OpenFront →</a>
+
+  <h2 id="tower-war">4. Tower War: capture the towers</h2>
+  <p>
+    Drag from your blue tower to a grey or red one and your troops start marching. Swipe across a
+    route to cut it. It starts with five buildings, and more tools such as airstrikes and shields
+    unlock as you pass levels.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/tower-war.webp`} alt="Tower War level with blue and red towers and troops marching between them" width="600" height="1000" loading="lazy" />
+    <figcaption>The first level, just after sending troops</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> take the neutral tower first, then attack with two towers at once.
+  <strong>Downside:</strong> no dice and no turns, so it is the least like Risk of the four.</p>
+  <a class="blog-play" href="/games/tower-war">Play Tower War →</a>
+
+  <h2>Questions</h2>
+  <h3>Which one is most like Risk?</h3>
+  <p>War Boards, followed by Dice Wars. Both are turn-based and decided by dice. The other two run in real time.</p>
+  <h3>Can I play with friends on one phone?</h3>
+  <p>
+    War Boards supports that for up to six people. For more games to share, see our
+    <a href="/blog/two-player-games-on-one-phone">two player games on one phone</a>.
+  </p>
+  <h3>Are these the official Risk game?</h3>
+  <p>No. Risk is a trademark of Hasbro, and none of these four games is connected to it.</p>
+</BlogPost>

@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import posts from "../../data/blog.json";
+import "../../styles/blog.css";
+---
+
+<BaseLayout
+  title="Blog: Game Picks and Guides | Playground"
+  description="Tested picks and short guides to free games you can play in your browser, from Playground and elsewhere."
+  canonicalPath="/blog"
+  bodyClass="games-page"
+  activeNav="blog"
+>
+  <main class="blog" id="main">
+    <h1>Blog</h1>
+    <p>Tested picks and short guides to free browser games, ours and other people's.</p>
+    <div class="blog-list">
+      {posts.map((post) => (
+        <a class="blog-card" href={`/blog/${post.slug}`}>
+          <img src={post.image} alt={post.imageAlt} width="1200" height="555" />
+          <h2>{post.title}</h2>
+          <p>{post.description}</p>
+        </a>
+      ))}
+    </div>
+  </main>
+</BaseLayout>

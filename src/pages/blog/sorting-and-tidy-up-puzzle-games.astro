@@ -1,0 +1,115 @@
+---
+import BlogPost from "../../layouts/BlogPost.astro";
+const img = "/media/blog/sorting";
+---
+
+<BlogPost slug="sorting-and-tidy-up-puzzle-games">
+  <p>
+    There is something calming about putting things where they belong. These six free puzzles are all
+    about that, and all of them run in a phone browser. We made the first moves in each one at phone
+    screen size. Four are on Playground and two are on <a href="https://poki.com" rel="noopener">Poki</a>.
+  </p>
+  <p>
+    "Relaxing" does not always mean slow, so check the timer column before you pick.
+  </p>
+
+  <div class="blog-table">
+    <table>
+      <thead><tr><th>Game</th><th>What you sort</th><th>Timer at the start</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#clutter-club">Clutter Club</a></td><td>Messy rooms into crates</td><td>None on level 1</td></tr>
+        <tr><td><a href="#sort-mart">Sort Mart</a></td><td>Groceries on shelves</td><td>Yes</td></tr>
+        <tr><td><a href="#bottle-sort">Bottle Sort</a></td><td>Colored potions</td><td>None on level 1</td></tr>
+        <tr><td><a href="#water-color-sort">Water Color Sort</a></td><td>Colored water in tubes</td><td>None on levels 1 and 2</td></tr>
+        <tr><td><a href="#screw-art-sort">Screw Art Sort</a></td><td>Colored screws</td><td>None</td></tr>
+        <tr><td><a href="#nuts-and-bolts">Nuts and Bolts</a></td><td>Screws and wooden planks</td><td>Yes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="clutter-club">1. Clutter Club: tidy a whole room</h2>
+  <p>
+    Each crate has a label such as "Books" or "Cars and Trucks". Tap the matching things in the room
+    to send them there, and dig for the ones buried under others. Tap too many things you do not need
+    yet and your tray fills up. There are 300 levels across 15 rooms.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/clutter-club.webp`} alt="Clutter Club living room full of objects with two labeled crates" width="600" height="1200" loading="lazy" />
+    <figcaption>Level 1: two cars packed, two to find</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> finish one crate before you start picking for the next.
+  <strong>Downside:</strong> small items can be hard to spot on a small phone.</p>
+  <a class="blog-play" href="/games/clutter-club">Play Clutter Club →</a>
+
+  <h2 id="sort-mart">2. Sort Mart: line up three</h2>
+  <p>
+    Drag products between shelves until three of a kind sit together and clear. Empty a shelf and the
+    row behind it slides forward. It has more than 500 levels, and boosters unlock as you go.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/sort-mart.webp`} alt="Sort Mart shelves with oranges, bananas and strawberries" width="600" height="838" loading="lazy" />
+    <figcaption>Level 2, with the clock already running</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> keep at least one space free so you can swap things around.
+  <strong>Downside:</strong> the timer makes it the least relaxing game here.</p>
+  <a class="blog-play" href="/games/sort-mart">Play Sort Mart →</a>
+
+  <h2 id="bottle-sort">3. Bottle Sort: pour until every color matches</h2>
+  <p>
+    Tap a bottle to pick it up, then tap another to pour. The goal is one color in each bottle. You
+    get undo, shuffle and extra-bottle helpers, three of each at the start.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/bottle-sort.webp`} alt="Bottle Sort level with blue, red and yellow potions and one empty bottle" width="600" height="1200" loading="lazy" />
+    <figcaption>The first level of Bottle Sort</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> protect your empty bottle. Fill it only when that frees up a whole color.</p>
+  <a class="blog-play" href="/games/bottle-sort">Play Bottle Sort →</a>
+
+  <h2 id="water-color-sort">4. Water Color Sort: the plain, quiet version</h2>
+  <p>
+    The same pouring idea by VNStart Studio, with a dark background and nothing extra on screen. It has
+    an undo button and you can add a tube when you are stuck.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/water-color-sort.webp`} alt="Water Color Sort level with two mixed tubes and one empty tube" width="600" height="877" loading="lazy" />
+    <figcaption>Screenshot: Water Color Sort by VNStart Studio, on Poki</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> plan two pours ahead before you move.
+  <strong>Downside:</strong> it offers ads in exchange for extra coins after a level.</p>
+  <a class="blog-play" href="https://poki.com/en/g/water-color-sort" rel="noopener">Play Water Color Sort on Poki →</a>
+
+  <h2 id="screw-art-sort">5. Screw Art Sort: take a picture apart and build one</h2>
+  <p>
+    Pick up groups of colored screws, park them in the tray and put them where their color belongs.
+    A hidden pixel picture appears as you go. There is no time limit.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/screw-art-sort.webp`} alt="Screw Art Sort board with pink screws and green screws waiting in the tray" width="600" height="862" loading="lazy" />
+    <figcaption>The tutorial: green screws parked in the tray</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> move the color that opens the most spaces first.
+  <strong>Downside:</strong> the opening tutorial is very easy, so give it a few levels.</p>
+  <a class="blog-play" href="/games/screw-art-sort">Play Screw Art Sort →</a>
+
+  <h2 id="nuts-and-bolts">6. Nuts and Bolts: unscrew in the right order</h2>
+  <p>
+    This one by Unico Studio is more untangling than sorting. You tap a screw to lift it, then tap an
+    empty hole to place it, and free the wooden planks.
+  </p>
+  <figure class="tall">
+    <img src={`${img}/nuts-and-bolts.webp`} alt="Nuts and Bolts level with a screw lifted out of a wooden plank" width="600" height="846" loading="lazy" />
+    <figcaption>Screenshot: Nuts and Bolts by Unico Studio, on Poki</figcaption>
+  </figure>
+  <p><strong>Tip:</strong> look for the plank on top before you touch a screw.
+  <strong>Downside:</strong> levels are timed.</p>
+  <a class="blog-play" href="https://poki.com/en/g/nuts-and-bolts-screwing-puzzle" rel="noopener">Play Nuts and Bolts on Poki →</a>
+
+  <h2>Questions</h2>
+  <h3>Which of these has no timer?</h3>
+  <p>Screw Art Sort has no time limit. Clutter Club, Bottle Sort and Water Color Sort showed no clock in the first levels we opened.</p>
+  <h3>Are they good for a short break?</h3>
+  <p>Yes. Each is split into levels, so you can stop after any one of them.</p>
+  <h3>Want something to play with a friend instead?</h3>
+  <p>See our <a href="/blog/two-player-games-on-one-phone">two player games on one phone</a>.</p>
+</BlogPost>
