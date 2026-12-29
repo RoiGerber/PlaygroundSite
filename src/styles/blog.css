@@ -12,9 +12,6 @@
 .blog figure.tall img { max-width: min(300px, 100%); }
 .blog figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
 .blog-play { display: inline-block; margin-top: 4px; font-weight: 700; }
-.blog-table { overflow-x: auto; }
-.blog table { width: 100%; border-collapse: collapse; font-size: 15px; }
-.blog th, .blog td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
 .blog-app { margin-top: 40px; padding: 22px; border-radius: 22px; background: #f3edff; }
 .blog-app h2 { margin-top: 0; }
 .blog-list { display: grid; gap: 18px; }

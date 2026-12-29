@@ -9,32 +9,18 @@ const img = "/media/blog/sorting";
     about that, and all of them run in a phone browser. We made the first moves in each one at phone
     screen size. Four are on Playground and two are on <a href="https://poki.com" rel="noopener">Poki</a>.
   </p>
-  <p>
-    "Relaxing" does not always mean slow, so check the timer column before you pick.
-  </p>
-
-  <div class="blog-table">
-    <table>
-      <thead><tr><th>Game</th><th>What you sort</th><th>Timer at the start</th></tr></thead>
-      <tbody>
-        <tr><td><a href="#clutter-club">Clutter Club</a></td><td>Messy rooms into crates</td><td>None on level 1</td></tr>
-        <tr><td><a href="#sort-mart">Sort Mart</a></td><td>Groceries on shelves</td><td>Yes</td></tr>
-        <tr><td><a href="#bottle-sort">Bottle Sort</a></td><td>Colored potions</td><td>None on level 1</td></tr>
-        <tr><td><a href="#water-color-sort">Water Color Sort</a></td><td>Colored water in tubes</td><td>None on levels 1 and 2</td></tr>
-        <tr><td><a href="#screw-art-sort">Screw Art Sort</a></td><td>Colored screws</td><td>None</td></tr>
-        <tr><td><a href="#nuts-and-bolts">Nuts and Bolts</a></td><td>Screws and wooden planks</td><td>Yes</td></tr>
-      </tbody>
-    </table>
-  </div>
+  <p>"Relaxing" does not always mean slow, so each entry says when there is a clock.</p>
 
   <h2 id="clutter-club">1. Clutter Club: tidy a whole room</h2>
   <p>
     Each crate has a label such as "Books" or "Cars and Trucks". Tap the matching things in the room
     to send them there, and dig for the ones buried under others. Tap too many things you do not need
-    yet and your tray fills up. There are 300 levels across 15 rooms.
+    yet and your tray fills up. There are 300 levels across 15 rooms. Level 1 has no clock.
   </p>
   <figure class="tall">
-    <img src={`${img}/clutter-club.webp`} alt="Clutter Club living room full of objects with two labeled crates" width="600" height="1200" loading="lazy" />
+    <a href="/games/clutter-club" aria-label="Play Clutter Club">
+      <img src={`${img}/clutter-club.webp`} alt="Clutter Club living room full of objects with two labeled crates" width="600" height="1200" loading="lazy" />
+    </a>
     <figcaption>Level 1: two cars packed, two to find</figcaption>
   </figure>
   <p><strong>Tip:</strong> finish one crate before you start picking for the next.
@@ -44,10 +30,12 @@ const img = "/media/blog/sorting";
   <h2 id="sort-mart">2. Sort Mart: line up three</h2>
   <p>
     Drag products between shelves until three of a kind sit together and clear. Empty a shelf and the
-    row behind it slides forward. It has more than 500 levels, and boosters unlock as you go.
+    row behind it slides forward. It has more than 500 levels, and boosters unlock as you go. Levels are timed.
   </p>
   <figure class="tall">
-    <img src={`${img}/sort-mart.webp`} alt="Sort Mart shelves with oranges, bananas and strawberries" width="600" height="838" loading="lazy" />
+    <a href="/games/sort-mart" aria-label="Play Sort Mart">
+      <img src={`${img}/sort-mart.webp`} alt="Sort Mart shelves with oranges, bananas and strawberries" width="600" height="838" loading="lazy" />
+    </a>
     <figcaption>Level 2, with the clock already running</figcaption>
   </figure>
   <p><strong>Tip:</strong> keep at least one space free so you can swap things around.
@@ -57,10 +45,12 @@ const img = "/media/blog/sorting";
   <h2 id="bottle-sort">3. Bottle Sort: pour until every color matches</h2>
   <p>
     Tap a bottle to pick it up, then tap another to pour. The goal is one color in each bottle. You
-    get undo, shuffle and extra-bottle helpers, three of each at the start.
+    get undo, shuffle and extra-bottle helpers, three of each at the start. Level 1 has no clock.
   </p>
   <figure class="tall">
-    <img src={`${img}/bottle-sort.webp`} alt="Bottle Sort level with blue, red and yellow potions and one empty bottle" width="600" height="1200" loading="lazy" />
+    <a href="/games/bottle-sort" aria-label="Play Bottle Sort">
+      <img src={`${img}/bottle-sort.webp`} alt="Bottle Sort level with blue, red and yellow potions and one empty bottle" width="600" height="1200" loading="lazy" />
+    </a>
     <figcaption>The first level of Bottle Sort</figcaption>
   </figure>
   <p><strong>Tip:</strong> protect your empty bottle. Fill it only when that frees up a whole color.</p>
@@ -69,10 +59,12 @@ const img = "/media/blog/sorting";
   <h2 id="water-color-sort">4. Water Color Sort: the plain, quiet version</h2>
   <p>
     The same pouring idea by VNStart Studio, with a dark background and nothing extra on screen. It has
-    an undo button and you can add a tube when you are stuck.
+    an undo button and you can add a tube when you are stuck. The first two levels have no clock.
   </p>
   <figure class="tall">
-    <img src={`${img}/water-color-sort.webp`} alt="Water Color Sort level with two mixed tubes and one empty tube" width="600" height="877" loading="lazy" />
+    <a href="https://poki.com/en/g/water-color-sort" rel="noopener" aria-label="Play Water Color Sort on Poki">
+      <img src={`${img}/water-color-sort.webp`} alt="Water Color Sort level with two mixed tubes and one empty tube" width="600" height="877" loading="lazy" />
+    </a>
     <figcaption>Screenshot: Water Color Sort by VNStart Studio, on Poki</figcaption>
   </figure>
   <p><strong>Tip:</strong> plan two pours ahead before you move.
@@ -85,7 +77,9 @@ const img = "/media/blog/sorting";
     A hidden pixel picture appears as you go. There is no time limit.
   </p>
   <figure class="tall">
-    <img src={`${img}/screw-art-sort.webp`} alt="Screw Art Sort board with pink screws and green screws waiting in the tray" width="600" height="862" loading="lazy" />
+    <a href="/games/screw-art-sort" aria-label="Play Screw Art Sort">
+      <img src={`${img}/screw-art-sort.webp`} alt="Screw Art Sort board with pink screws and green screws waiting in the tray" width="600" height="862" loading="lazy" />
+    </a>
     <figcaption>The tutorial: green screws parked in the tray</figcaption>
   </figure>
   <p><strong>Tip:</strong> move the color that opens the most spaces first.
@@ -98,7 +92,9 @@ const img = "/media/blog/sorting";
     empty hole to place it, and free the wooden planks.
   </p>
   <figure class="tall">
-    <img src={`${img}/nuts-and-bolts.webp`} alt="Nuts and Bolts level with a screw lifted out of a wooden plank" width="600" height="846" loading="lazy" />
+    <a href="https://poki.com/en/g/nuts-and-bolts-screwing-puzzle" rel="noopener" aria-label="Play Nuts and Bolts on Poki">
+      <img src={`${img}/nuts-and-bolts.webp`} alt="Nuts and Bolts level with a screw lifted out of a wooden plank" width="600" height="846" loading="lazy" />
+    </a>
     <figcaption>Screenshot: Nuts and Bolts by Unico Studio, on Poki</figcaption>
   </figure>
   <p><strong>Tip:</strong> look for the plank on top before you touch a screw.

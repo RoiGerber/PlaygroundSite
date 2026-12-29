@@ -10,18 +10,6 @@ const img = "/media/blog/risk";
     phone-sized screen without creating an account. Two are on Playground and two are elsewhere.
   </p>
 
-  <div class="blog-table">
-    <table>
-      <thead><tr><th>Game</th><th>How it plays</th><th>Pick it when</th></tr></thead>
-      <tbody>
-        <tr><td><a href="#war-boards">War Boards</a></td><td>Turn-based, phone sideways</td><td>You want the closest thing to the board game</td></tr>
-        <tr><td><a href="#dice-wars">Dice Wars</a></td><td>Turn-based</td><td>You want the rules in one minute</td></tr>
-        <tr><td><a href="#openfront">OpenFront</a></td><td>Real time, phone sideways</td><td>You want a huge map and a deeper game</td></tr>
-        <tr><td><a href="#tower-war">Tower War</a></td><td>Real time, phone upright</td><td>You have a few minutes and one thumb</td></tr>
-      </tbody>
-    </table>
-  </div>
-
   <h2 id="war-boards">1. War Boards: the closest to the board game</h2>
   <p>
     You place armies, attack and then move, across a world map of 55 territories. Holding a whole
@@ -29,7 +17,9 @@ const img = "/media/blog/risk";
     opponents: computer players, or up to six people passing one phone.
   </p>
   <figure>
-    <img src={`${img}/war-boards.webp`} alt="War Boards world map with numbered armies in four colors" width="1200" height="555" loading="lazy" />
+    <a href="/games/war-boards" aria-label="Play War Boards">
+      <img src={`${img}/war-boards.webp`} alt="War Boards world map with numbered armies in four colors" width="1200" height="555" loading="lazy" />
+    </a>
     <figcaption>The start of your turn: four armies to place</figcaption>
   </figure>
   <p><strong>Tip:</strong> take a small region first and keep its borders strong.
@@ -43,7 +33,9 @@ const img = "/media/blog/risk";
     end your turn, your largest connected group of areas decides how many new dice you get.
   </p>
   <figure class="tall">
-    <img src={`${img}/dice-wars.webp`} alt="Dice Wars hexagon map with colored areas and stacks of dice" width="600" height="600" loading="lazy" />
+    <a href="https://www.gamedesign.jp/games/dicewars/" rel="noopener" aria-label="Play Dice Wars">
+      <img src={`${img}/dice-wars.webp`} alt="Dice Wars hexagon map with colored areas and stacks of dice" width="600" height="600" loading="lazy" />
+    </a>
     <figcaption>Screenshot: Dice Wars by GameDesign</figcaption>
   </figure>
   <p><strong>Tip:</strong> connect your areas before you chase new ones.
@@ -57,7 +49,9 @@ const img = "/media/blog/risk";
     buildings as you grow. A tutorial walks you through the first moves.
   </p>
   <figure>
-    <img src={`${img}/openfront.webp`} alt="OpenFront map showing neighboring nations and their troop counts" width="1200" height="555" loading="lazy" />
+    <a href="https://openfront.io/" rel="noopener" aria-label="Play OpenFront">
+      <img src={`${img}/openfront.webp`} alt="OpenFront map showing neighboring nations and their troop counts" width="1200" height="555" loading="lazy" />
+    </a>
     <figcaption>Screenshot: OpenFront. The small red dot is a brand new nation</figcaption>
   </figure>
   <p><strong>Tip:</strong> do not send everything in one attack, because your neighbors are watching.
@@ -71,7 +65,9 @@ const img = "/media/blog/risk";
     unlock as you pass levels.
   </p>
   <figure class="tall">
-    <img src={`${img}/tower-war.webp`} alt="Tower War level with blue and red towers and troops marching between them" width="600" height="1000" loading="lazy" />
+    <a href="/games/tower-war" aria-label="Play Tower War">
+      <img src={`${img}/tower-war.webp`} alt="Tower War level with blue and red towers and troops marching between them" width="600" height="1000" loading="lazy" />
+    </a>
     <figcaption>The first level, just after sending troops</figcaption>
   </figure>
   <p><strong>Tip:</strong> take the neutral tower first, then attack with two towers at once.
