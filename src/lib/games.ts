@@ -23,6 +23,8 @@ export interface GameSeo {
   seoDescription: string;
   usVolume: number | null;
   kd: number | null;
+  /** One sentence saying what the game is, shown on its page. */
+  blurb?: string;
 }
 
 export interface Game {

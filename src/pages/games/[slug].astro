@@ -191,6 +191,7 @@ const structuredData = game && seo
           <section class="under" aria-label="About and instructions">
             <h2>About {game.name}</h2>
             <p class="game-play-subtitle">{subtitleText}</p>
+            {seo.blurb && <p>{seo.blurb}</p>}
             <a class="game-category-link" href={`/categories/${game.categorySlug}`}>{game.category}</a>
             <div class="game-description-body">
               {
